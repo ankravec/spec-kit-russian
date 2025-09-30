@@ -1,19 +1,40 @@
-# Support 
+# Поддержка
 
-## How to file issues and get help
+## Как подавать issues и получать помощь
 
-This project uses GitHub issues to track bugs and feature requests. Please search the existing issues before filing new issues to avoid duplicates. For new issues, file your bug or feature request as a new issue.
+Этот проект использует GitHub issues для отслеживания ошибок и запросов функций. Пожалуйста, поищите среди существующих issues перед подачей новых, чтобы избежать дубликатов. Для новых issues подайте ваш отчет об ошибке или запрос функции как новый issue.
 
-For help or questions about using this project, please:
+Для помощи или вопросов об использовании этого проекта, пожалуйста:
 
-- Open a [GitHub issue](https://github.com/github/spec-kit/issues/new) for bug reports, feature requests, or questions about the Spec-Driven Development methodology
-- Check the [comprehensive guide](./spec-driven.md) for detailed documentation on the Spec-Driven Development process
-- Review the [README](./README.md) for getting started instructions and troubleshooting tips
+- Откройте [GitHub issue](https://github.com/github/spec-kit/issues/new) для отчетов об ошибках, запросов функций или вопросов о методологии спецификационно-ориентированной разработки
+- Проверьте [полное руководство](./spec-driven.md) для подробной документации по процессу спецификационно-ориентированной разработки
+- Просмотрите [README](./README.md) для инструкций по началу работы и советов по устранению неполадок
 
-## Project Status
+## Статус проекта
 
-**Spec Kit** is under active development and maintained by GitHub staff **AND THE COMMUNITY**. We will do our best to respond to support, feature requests, and community questions in a timely manner.
+**Spec Kit** находится в активной разработке и поддерживается сотрудниками GitHub **И СООБЩЕСТВОМ**. Мы сделаем все возможное, чтобы своевременно отвечать на поддержку, запросы функций и вопросы сообщества.
 
-## GitHub Support Policy
+## Политика поддержки GitHub
 
-Support for this project is limited to the resources listed above.
+Поддержка этого проекта ограничена ресурсами, перечисленными выше.
+
+## Часто задаваемые вопросы
+
+### Как начать использовать Spec Kit?
+Следуйте [руководству по быстрому старту](./docs/quickstart.md) для пошаговых инструкций.
+
+### Какие ИИ-агенты поддерживаются?
+См. полный список в [README](./README.md#-поддерживаемые-ии-агенты).
+
+### Как сообщить об ошибке?
+Откройте новый issue с подробным описанием проблемы, шагами для воспроизведения и информацией о вашей среде.
+
+### Могу ли я внести вклад в проект?
+Да! См. наше [руководство по участию](./CONTRIBUTING.md) для получения подробной информации.
+
+## Ресурсы сообщества
+
+- **Документация**: [Полная методология](./spec-driven.md)
+- **Примеры**: Проверьте директорию `examples/` для примеров проектов
+- **Обсуждения**: [GitHub Discussions](https://github.com/github/spec-kit/discussions) для вопросов сообщества
+- **Issues**: [GitHub Issues](https://github.com/github/spec-kit/issues) для отчетов об ошибках и запросов функций

@@ -1,225 +1,196 @@
 ---
-description: "Implementation plan template for feature development"
+description: "Шаблон плана реализации для разработки функций"
 scripts:
   sh: scripts/bash/update-agent-context.sh __AGENT__
   ps: scripts/powershell/update-agent-context.ps1 -AgentType __AGENT__
 ---
 
-# Implementation Plan: [FEATURE]
+# План реализации: [ФУНКЦИЯ]
 
-**Branch**: `[###-feature-name]` | **Date**: [DATE] | **Spec**: [link]
-**Input**: Feature specification from `/specs/[###-feature-name]/spec.md`
+**Ветка**: `[###-название-функции]` | **Дата**: [ДАТА] | **Спецификация**: [ссылка]
+**Входные данные**: Спецификация функции из `/specs/[###-название-функции]/spec.md`
 
-## Execution Flow (/plan command scope)
+## Поток выполнения (область команды /plan)
 ```
-1. Load feature spec from Input path
-   → If not found: ERROR "No feature spec at {path}"
-2. Fill Technical Context (scan for NEEDS CLARIFICATION)
-   → Detect Project Type from file system structure or context (web=frontend+backend, mobile=app+api)
-   → Set Structure Decision based on project type
-3. Fill the Constitution Check section based on the content of the constitution document.
-4. Evaluate Constitution Check section below
-   → If violations exist: Document in Complexity Tracking
-   → If no justification possible: ERROR "Simplify approach first"
-   → Update Progress Tracking: Initial Constitution Check
-5. Execute Phase 0 → research.md
-   → If NEEDS CLARIFICATION remain: ERROR "Resolve unknowns"
-6. Execute Phase 1 → contracts, data-model.md, quickstart.md, agent-specific template file (e.g., `CLAUDE.md` for Claude Code, `.github/copilot-instructions.md` for GitHub Copilot, `GEMINI.md` for Gemini CLI, `QWEN.md` for Qwen Code or `AGENTS.md` for opencode).
-7. Re-evaluate Constitution Check section
-   → If new violations: Refactor design, return to Phase 1
-   → Update Progress Tracking: Post-Design Constitution Check
-8. Plan Phase 2 → Describe task generation approach (DO NOT create tasks.md)
-9. STOP - Ready for /tasks command
-```
-
-**IMPORTANT**: The /plan command STOPS at step 7. Phases 2-4 are executed by other commands:
-- Phase 2: /tasks command creates tasks.md
-- Phase 3-4: Implementation execution (manual or via tools)
-
-## Summary
-[Extract from feature spec: primary requirement + technical approach from research]
-
-## Technical Context
-**Language/Version**: [e.g., Python 3.11, Swift 5.9, Rust 1.75 or NEEDS CLARIFICATION]  
-**Primary Dependencies**: [e.g., FastAPI, UIKit, LLVM or NEEDS CLARIFICATION]  
-**Storage**: [if applicable, e.g., PostgreSQL, CoreData, files or N/A]  
-**Testing**: [e.g., pytest, XCTest, cargo test or NEEDS CLARIFICATION]  
-**Target Platform**: [e.g., Linux server, iOS 15+, WASM or NEEDS CLARIFICATION]
-**Project Type**: [single/web/mobile - determines source structure]  
-**Performance Goals**: [domain-specific, e.g., 1000 req/s, 10k lines/sec, 60 fps or NEEDS CLARIFICATION]  
-**Constraints**: [domain-specific, e.g., <200ms p95, <100MB memory, offline-capable or NEEDS CLARIFICATION]  
-**Scale/Scope**: [domain-specific, e.g., 10k users, 1M LOC, 50 screens or NEEDS CLARIFICATION]
-
-## Constitution Check
-*GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
-
-[Gates determined based on constitution file]
-
-## Project Structure
-
-### Documentation (this feature)
-```
-specs/[###-feature]/
-├── plan.md              # This file (/plan command output)
-├── research.md          # Phase 0 output (/plan command)
-├── data-model.md        # Phase 1 output (/plan command)
-├── quickstart.md        # Phase 1 output (/plan command)
-├── contracts/           # Phase 1 output (/plan command)
-└── tasks.md             # Phase 2 output (/tasks command - NOT created by /plan)
+1. Загрузить спецификацию функции из пути входных данных
+   → Если не найдено: ОШИБКА "Нет спецификации функции по адресу {путь}"
+2. Заполнить технический контекст (сканировать на ТРЕБУЕТ УТОЧНЕНИЯ)
+   → Определить тип проекта из структуры файловой системы или контекста (web=frontend+backend, mobile=app+api)
+   → Установить решение о структуре на основе типа проекта
+3. Заполнить раздел проверки конституции на основе содержимого документа конституции.
+4. Оценить раздел проверки конституции ниже
+   → Если существуют нарушения: Документировать в отслеживании сложности
+   → Если обоснование невозможно: ОШИБКА "Сначала упростите подход"
+   → Обновить отслеживание прогресса: Первоначальная проверка конституции
+5. Выполнить фазу 0 → research.md
+   → Если остаются ТРЕБУЕТ УТОЧНЕНИЯ: ОШИБКА "Решите неизвестные"
+6. Выполнить фазу 1 → контракты, data-model.md, quickstart.md, файл шаблона для конкретного агента (например, `CLAUDE.md` для Claude Code, `.github/copilot-instructions.md` для GitHub Copilot, `GEMINI.md` для Gemini CLI, `QWEN.md` для Qwen Code или `AGENTS.md` для opencode).
+7. Переоценить раздел проверки конституции
+   → Если новые нарушения: Рефакторить дизайн, вернуться к фазе 1
+   → Обновить отслеживание прогресса: Проверка конституции после дизайна
+8. Планировать фазу 2 → Описать подход к генерации задач (НЕ создавать tasks.md)
+9. СТОП - Готов для команды /tasks
 ```
 
-### Source Code (repository root)
-<!--
-  ACTION REQUIRED: Replace the placeholder tree below with the concrete layout
-  for this feature. Delete unused options and expand the chosen structure with
-  real paths (e.g., apps/admin, packages/something). The delivered plan must
-  not include Option labels.
--->
-```
-# [REMOVE IF UNUSED] Option 1: Single project (DEFAULT)
-src/
-├── models/
-├── services/
-├── cli/
-└── lib/
+**ВАЖНО**: Команда /plan ОСТАНАВЛИВАЕТСЯ на шаге 7. Фазы 2-4 выполняются другими командами:
+- Фаза 2: команда /tasks создает tasks.md
+- Фазы 3-4: Выполнение реализации (вручную или через инструменты)
 
-tests/
-├── contract/
-├── integration/
-└── unit/
+## Резюме
+[Извлечь из спецификации функции: основное требование + технический подход из исследования]
 
-# [REMOVE IF UNUSED] Option 2: Web application (when "frontend" + "backend" detected)
-backend/
-├── src/
-│   ├── models/
-│   ├── services/
-│   └── api/
-└── tests/
+## Технический контекст
+**Язык/Версия**: [например, Python 3.11, Swift 5.9, Rust 1.75 или ТРЕБУЕТ УТОЧНЕНИЯ]  
+**Основные зависимости**: [например, FastAPI, UIKit, LLVM или ТРЕБУЕТ УТОЧНЕНИЯ]  
+**Хранилище**: [если применимо, например, PostgreSQL, CoreData, файлы или Н/П]  
+**Тестирование**: [например, pytest, XCTest, cargo test или ТРЕБУЕТ УТОЧНЕНИЯ]  
+**Целевая платформа**: [например, Linux сервер, iOS 15+, WASM или ТРЕБУЕТ УТОЧНЕНИЯ]
+**Тип проекта**: [single/web/mobile - определяет структуру исходного кода]  
+**Цели производительности**: [специфичные для домена, например, 1000 req/s, 10k строк/сек, 60 fps или ТРЕБУЕТ УТОЧНЕНИЯ]  
+**Ограничения**: [специфичные для домена, например, <200ms p95, <100MB памяти, работа офлайн или ТРЕБУЕТ УТОЧНЕНИЯ]  
 
-frontend/
-├── src/
-│   ├── components/
-│   ├── pages/
-│   └── services/
-└── tests/
+## Проверка конституции
+**Принципы проекта**: [Ссылка на .specify/memory/constitution.md]
 
-# [REMOVE IF UNUSED] Option 3: Mobile + API (when "iOS/Android" detected)
-api/
-└── [same as backend above]
+### Соответствие принципам
+- [ ] **[Принцип 1]**: [Как план соответствует этому принципу]
+- [ ] **[Принцип 2]**: [Как план соответствует этому принципу]
+- [ ] **[Принцип 3]**: [Как план соответствует этому принципу]
 
-ios/ or android/
-└── [platform-specific structure: feature modules, UI flows, platform tests]
-```
+### Выявленные нарушения
+[Любые области, где план может конфликтовать с установленными принципами]
 
-**Structure Decision**: [Document the selected structure and reference the real
-directories captured above]
+### Обоснование исключений
+[Если есть нарушения, предоставить четкое обоснование, почему они необходимы]
 
-## Phase 0: Outline & Research
-1. **Extract unknowns from Technical Context** above:
-   - For each NEEDS CLARIFICATION → research task
-   - For each dependency → best practices task
-   - For each integration → patterns task
+## Отслеживание сложности
+**Оценка сложности**: [Низкая/Средняя/Высокая]
+**Факторы сложности**:
+- [Фактор 1 и его влияние]
+- [Фактор 2 и его влияние]
 
-2. **Generate and dispatch research agents**:
-   ```
-   For each unknown in Technical Context:
-     Task: "Research {unknown} for {feature context}"
-   For each technology choice:
-     Task: "Find best practices for {tech} in {domain}"
-   ```
+**Стратегии смягчения**:
+- [Как справиться с выявленной сложностью]
 
-3. **Consolidate findings** in `research.md` using format:
-   - Decision: [what was chosen]
-   - Rationale: [why chosen]
-   - Alternatives considered: [what else evaluated]
-
-**Output**: research.md with all NEEDS CLARIFICATION resolved
-
-## Phase 1: Design & Contracts
-*Prerequisites: research.md complete*
-
-1. **Extract entities from feature spec** → `data-model.md`:
-   - Entity name, fields, relationships
-   - Validation rules from requirements
-   - State transitions if applicable
-
-2. **Generate API contracts** from functional requirements:
-   - For each user action → endpoint
-   - Use standard REST/GraphQL patterns
-   - Output OpenAPI/GraphQL schema to `/contracts/`
-
-3. **Generate contract tests** from contracts:
-   - One test file per endpoint
-   - Assert request/response schemas
-   - Tests must fail (no implementation yet)
-
-4. **Extract test scenarios** from user stories:
-   - Each story → integration test scenario
-   - Quickstart test = story validation steps
-
-5. **Update agent file incrementally** (O(1) operation):
-   - Run `{SCRIPT}`
-     **IMPORTANT**: Execute it exactly as specified above. Do not add or remove any arguments.
-   - If exists: Add only NEW tech from current plan
-   - Preserve manual additions between markers
-   - Update recent changes (keep last 3)
-   - Keep under 150 lines for token efficiency
-   - Output to repository root
-
-**Output**: data-model.md, /contracts/*, failing tests, quickstart.md, agent-specific file
-
-## Phase 2: Task Planning Approach
-*This section describes what the /tasks command will do - DO NOT execute during /plan*
-
-**Task Generation Strategy**:
-- Load `.specify/templates/tasks-template.md` as base
-- Generate tasks from Phase 1 design docs (contracts, data model, quickstart)
-- Each contract → contract test task [P]
-- Each entity → model creation task [P] 
-- Each user story → integration test task
-- Implementation tasks to make tests pass
-
-**Ordering Strategy**:
-- TDD order: Tests before implementation 
-- Dependency order: Models before services before UI
-- Mark [P] for parallel execution (independent files)
-
-**Estimated Output**: 25-30 numbered, ordered tasks in tasks.md
-
-**IMPORTANT**: This phase is executed by the /tasks command, NOT by /plan
-
-## Phase 3+: Future Implementation
-*These phases are beyond the scope of the /plan command*
-
-**Phase 3**: Task execution (/tasks command creates tasks.md)  
-**Phase 4**: Implementation (execute tasks.md following constitutional principles)  
-**Phase 5**: Validation (run tests, execute quickstart.md, performance validation)
-
-## Complexity Tracking
-*Fill ONLY if Constitution Check has violations that must be justified*
-
-| Violation | Why Needed | Simpler Alternative Rejected Because |
-|-----------|------------|-------------------------------------|
-| [e.g., 4th project] | [current need] | [why 3 projects insufficient] |
-| [e.g., Repository pattern] | [specific problem] | [why direct DB access insufficient] |
-
-
-## Progress Tracking
-*This checklist is updated during execution flow*
-
-**Phase Status**:
-- [ ] Phase 0: Research complete (/plan command)
-- [ ] Phase 1: Design complete (/plan command)
-- [ ] Phase 2: Task planning complete (/plan command - describe approach only)
-- [ ] Phase 3: Tasks generated (/tasks command)
-- [ ] Phase 4: Implementation complete
-- [ ] Phase 5: Validation passed
-
-**Gate Status**:
-- [ ] Initial Constitution Check: PASS
-- [ ] Post-Design Constitution Check: PASS
-- [ ] All NEEDS CLARIFICATION resolved
-- [ ] Complexity deviations documented
+## Отслеживание прогресса
+- [ ] Первоначальная проверка конституции завершена
+- [ ] Исследовательская фаза завершена
+- [ ] Проектная фаза завершена
+- [ ] Проверка конституции после дизайна завершена
+- [ ] Готов для генерации задач
 
 ---
-*Based on Constitution v2.1.1 - See `/memory/constitution.md`*
+
+## ФАЗА 0: Исследование и валидация
+
+### Исследовательские вопросы
+[Ключевые технические вопросы, которые нужно исследовать перед проектированием]
+
+### Результаты исследования
+[Будет заполнено в research.md]
+
+---
+
+## ФАЗА 1: Техническое проектирование
+
+### Архитектурный обзор
+**Общая архитектура**: [Высокоуровневое описание системной архитектуры]
+**Ключевые компоненты**: [Основные строительные блоки]
+**Паттерны проектирования**: [Архитектурные паттерны для использования]
+
+### Решение о структуре
+**Организация исходного кода**:
+```
+[Предлагаемая структура директорий]
+```
+
+**Обоснование**: [Почему эта структура выбрана]
+
+### Стек технологий
+**Frontend** *(если применимо)*:
+- Фреймворк: [например, React, Vue, Angular]
+- Язык: [например, TypeScript, JavaScript]
+- Инструменты сборки: [например, Vite, Webpack]
+- Стилизация: [например, CSS Modules, Styled Components]
+
+**Backend** *(если применимо)*:
+- Фреймворк: [например, Express, FastAPI, Spring Boot]
+- База данных: [например, PostgreSQL, MongoDB]
+- Аутентификация: [например, JWT, OAuth]
+- API: [например, REST, GraphQL]
+
+**Мобильное** *(если применимо)*:
+- Платформа: [например, React Native, Flutter, нативная]
+- Состояние: [например, Redux, MobX]
+- Навигация: [например, React Navigation]
+
+**Инфраструктура**:
+- Развертывание: [например, Docker, Kubernetes]
+- CI/CD: [например, GitHub Actions, Jenkins]
+- Мониторинг: [например, Sentry, DataDog]
+
+### Модель данных
+[Будет детализировано в data-model.md]
+
+### API-контракты
+[Будут детализированы в contracts/]
+
+---
+
+## ФАЗА 2: Планирование задач
+
+### Подход к разбивке задач
+**Стратегия**: [Как задачи будут организованы и приоритизированы]
+**Зависимости**: [Ключевые зависимости между задачами]
+**Параллелизм**: [Задачи, которые могут выполняться параллельно]
+
+### Подход к тестированию
+**Стратегия тестирования**: [TDD, BDD, или другой подход]
+**Типы тестов**: [Модульные, интеграционные, e2e]
+**Инструменты тестирования**: [Конкретные фреймворки и инструменты]
+
+### Критерии готовности
+- [ ] Все задачи четко определены
+- [ ] Зависимости задач отображены
+- [ ] Критерии приемки для каждой задачи установлены
+- [ ] Стратегия тестирования определена
+
+---
+
+## ФАЗЫ 3-4: Выполнение реализации
+
+### Подход к реализации
+[Высокоуровневая стратегия для фазы реализации]
+
+### Критерии завершения
+- [ ] Все функциональные требования реализованы
+- [ ] Все тесты проходят
+- [ ] Код соответствует стандартам качества
+- [ ] Документация завершена
+- [ ] Готов для развертывания
+
+---
+
+## 🔍 Области риска
+
+### Технические риски
+- **[Риск 1]**: [Описание и план смягчения]
+- **[Риск 2]**: [Описание и план смягчения]
+
+### Бизнес-риски
+- **[Риск 1]**: [Описание и план смягчения]
+- **[Риск 2]**: [Описание и план смягчения]
+
+---
+
+## 📚 Справочные материалы
+
+### Техническая документация
+- [Ссылки на релевантную техническую документацию]
+
+### Стандарты и рекомендации
+- [Организационные стандарты кодирования]
+- [Архитектурные рекомендации]
+
+### Внешние ресурсы
+- [Полезные статьи, туториалы, или документация]

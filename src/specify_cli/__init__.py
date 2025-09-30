@@ -10,16 +10,16 @@
 # ]
 # ///
 """
-Specify CLI - Setup tool for Specify projects
+Specify CLI - Инструмент настройки для проектов Specify
 
-Usage:
-    uvx specify-cli.py init <project-name>
+Использование:
+    uvx specify-cli.py init <имя-проекта>
     uvx specify-cli.py init .
     uvx specify-cli.py init --here
 
-Or install globally:
+Или установить глобально:
     uv tool install --from specify-cli.py specify-cli
-    specify init <project-name>
+    specify init <имя-проекта>
     specify init .
     specify init --here
 """
@@ -51,6 +51,14 @@ from typer.core import TyperGroup
 import readchar
 import ssl
 import truststore
+
+# Импорт переводов
+try:
+    from .translations import translate as t, translate_format as tf
+except ImportError:
+    # Fallback если файл переводов не найден
+    def t(text): return text
+    def tf(text, *args, **kwargs): return text.format(*args, **kwargs) if args or kwargs else text
 
 ssl_context = truststore.SSLContext(ssl.PROTOCOL_TLS_CLIENT)
 client = httpx.Client(verify=ssl_context)
@@ -94,7 +102,7 @@ BANNER = """
 ╚══════╝╚═╝     ╚══════╝ ╚═════╝╚═╝╚═╝        ╚═╝   
 """
 
-TAGLINE = "GitHub Spec Kit - Spec-Driven Development Toolkit"
+TAGLINE = t("GitHub Spec Kit - Spec-Driven Development Toolkit")
 class StepTracker:
     """Track and render hierarchical steps without emojis, similar to Claude Code tree output.
     Supports live auto-refresh via an attached refresh callback.
@@ -363,10 +371,10 @@ def run_command(cmd: list[str], check_return: bool = True, capture: bool = False
 def check_tool_for_tracker(tool: str, tracker: StepTracker) -> bool:
     """Check if a tool is installed and update tracker."""
     if shutil.which(tool):
-        tracker.complete(tool, "available")
+        tracker.complete(tool, t("available"))
         return True
     else:
-        tracker.error(tool, "not found")
+        tracker.error(tool, t("not found"))
         return False
 
 
@@ -1101,19 +1109,19 @@ For more information, see: [cyan]https://github.com/openai/codex/issues/2890[/cy
 
 @app.command()
 def check():
-    """Check that all required tools are installed."""
+    """Проверить установленные инструменты (git, claude, gemini, code/code-insiders, cursor-agent, windsurf, qwen, opencode, codex)"""
     show_banner()
-    console.print("[bold]Checking for installed tools...[/bold]\n")
+    console.print(f"[bold]{t('Checking system requirements...')}[/bold]\n")
 
-    tracker = StepTracker("Check Available Tools")
+    tracker = StepTracker(t("System Requirements Check"))
     
-    tracker.add("git", "Git version control")
+    tracker.add("git", "Git система контроля версий")
     tracker.add("claude", "Claude Code CLI")
     tracker.add("gemini", "Gemini CLI")
     tracker.add("qwen", "Qwen Code CLI")
     tracker.add("code", "Visual Studio Code")
     tracker.add("code-insiders", "Visual Studio Code Insiders")
-    tracker.add("cursor-agent", "Cursor IDE agent")
+    tracker.add("cursor-agent", "Cursor IDE агент")
     tracker.add("windsurf", "Windsurf IDE")
     tracker.add("kilocode", "Kilo Code IDE")
     tracker.add("opencode", "opencode")
@@ -1135,12 +1143,12 @@ def check():
 
     console.print(tracker.render())
 
-    console.print("\n[bold green]Specify CLI is ready to use![/bold green]")
+    console.print(f"\n[bold green]{t('Specify CLI is ready to use!')}[/bold green]")
 
     if not git_ok:
-        console.print("[dim]Tip: Install git for repository management[/dim]")
+        console.print(f"[dim]Совет: Установите git для управления репозиториями[/dim]")
     if not (claude_ok or gemini_ok or cursor_ok or qwen_ok or windsurf_ok or kilocode_ok or opencode_ok or codex_ok or auggie_ok):
-        console.print("[dim]Tip: Install an AI assistant for the best experience[/dim]")
+        console.print(f"[dim]Совет: Установите ИИ-ассистента для лучшего опыта[/dim]")
 
 
 def main():

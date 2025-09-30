@@ -1,51 +1,51 @@
-# AGENTS.md
+# AGENTS_RU.md
 
-## About Spec Kit and Specify
+## О Spec Kit и Specify
 
-**GitHub Spec Kit** is a comprehensive toolkit for implementing Spec-Driven Development (SDD) - a methodology that emphasizes creating clear specifications before implementation. The toolkit includes templates, scripts, and workflows that guide development teams through a structured approach to building software.
+**GitHub Spec Kit** - это комплексный набор инструментов для реализации спецификационно-ориентированной разработки (СОР) - методологии, которая подчеркивает создание четких спецификаций перед реализацией. Набор инструментов включает шаблоны, скрипты и рабочие процессы, которые направляют команды разработки через структурированный подход к созданию программного обеспечения.
 
-**Specify CLI** is the command-line interface that bootstraps projects with the Spec Kit framework. It sets up the necessary directory structures, templates, and AI agent integrations to support the Spec-Driven Development workflow.
+**Specify CLI** - это интерфейс командной строки, который инициализирует проекты с фреймворком Spec Kit. Он настраивает необходимые структуры директорий, шаблоны и интеграции с ИИ-агентами для поддержки рабочего процесса спецификационно-ориентированной разработки.
 
-The toolkit supports multiple AI coding assistants, allowing teams to use their preferred tools while maintaining consistent project structure and development practices.
+Набор инструментов поддерживает множественные ИИ-ассистенты кодирования, позволяя командам использовать их предпочтительные инструменты, сохраняя при этом согласованную структуру проекта и практики разработки.
 
 ---
 
-## General practices
+## Общие практики
 
-- Any changes to `__init__.py` for the Specify CLI require a version rev in `pyproject.toml` and addition of entries to `CHANGELOG.md`.
+- Любые изменения в `__init__.py` для Specify CLI требуют обновления версии в `pyproject.toml` и добавления записей в `CHANGELOG.md`.
 
-## Adding New Agent Support
+## Добавление поддержки новых агентов
 
-This section explains how to add support for new AI agents/assistants to the Specify CLI. Use this guide as a reference when integrating new AI tools into the Spec-Driven Development workflow.
+Этот раздел объясняет, как добавить поддержку новых ИИ-агентов/ассистентов в Specify CLI. Используйте это руководство как справочник при интеграции новых ИИ-инструментов в рабочий процесс спецификационно-ориентированной разработки.
 
-### Overview
+### Обзор
 
-Specify supports multiple AI agents by generating agent-specific command files and directory structures when initializing projects. Each agent has its own conventions for:
+Specify поддерживает множественные ИИ-агенты, генерируя специфичные для агентов командные файлы и структуры директорий при инициализации проектов. Каждый агент имеет свои собственные соглашения для:
 
-- **Command file formats** (Markdown, TOML, etc.)
-- **Directory structures** (`.claude/commands/`, `.windsurf/workflows/`, etc.)
-- **Command invocation patterns** (slash commands, CLI tools, etc.)
-- **Argument passing conventions** (`$ARGUMENTS`, `{{args}}`, etc.)
+- **Форматы командных файлов** (Markdown, TOML и т.д.)
+- **Структуры директорий** (`.claude/commands/`, `.windsurf/workflows/` и т.д.)
+- **Паттерны вызова команд** (слэш-команды, CLI-инструменты и т.д.)
+- **Соглашения передачи аргументов** (`$ARGUMENTS`, `{{args}}` и т.д.)
 
-### Current Supported Agents
+### Текущие поддерживаемые агенты
 
-| Agent | Directory | Format | CLI Tool | Description |
+| Агент | Директория | Формат | CLI-инструмент | Описание |
 |-------|-----------|---------|----------|-------------|
-| **Claude Code** | `.claude/commands/` | Markdown | `claude` | Anthropic's Claude Code CLI |
-| **Gemini CLI** | `.gemini/commands/` | TOML | `gemini` | Google's Gemini CLI |
-| **GitHub Copilot** | `.github/prompts/` | Markdown | N/A (IDE-based) | GitHub Copilot in VS Code |
+| **Claude Code** | `.claude/commands/` | Markdown | `claude` | Claude Code CLI от Anthropic |
+| **Gemini CLI** | `.gemini/commands/` | TOML | `gemini` | Gemini CLI от Google |
+| **GitHub Copilot** | `.github/prompts/` | Markdown | Н/П (на основе IDE) | GitHub Copilot в VS Code |
 | **Cursor** | `.cursor/commands/` | Markdown | `cursor-agent` | Cursor CLI |
-| **Qwen Code** | `.qwen/commands/` | TOML | `qwen` | Alibaba's Qwen Code CLI |
+| **Qwen Code** | `.qwen/commands/` | TOML | `qwen` | Qwen Code CLI от Alibaba |
 | **opencode** | `.opencode/command/` | Markdown | `opencode` | opencode CLI |
-| **Windsurf** | `.windsurf/workflows/` | Markdown | N/A (IDE-based) | Windsurf IDE workflows |
+| **Windsurf** | `.windsurf/workflows/` | Markdown | Н/П (на основе IDE) | Рабочие процессы Windsurf IDE |
 
-### Step-by-Step Integration Guide
+### Пошаговое руководство по интеграции
 
-Follow these steps to add a new agent (using Windsurf as an example):
+Следуйте этим шагам для добавления нового агента (используя Windsurf как пример):
 
-#### 1. Update AI_CHOICES Constant
+#### 1. Обновите константу AI_CHOICES
 
-Add the new agent to the `AI_CHOICES` dictionary in `src/specify_cli/__init__.py`:
+Добавьте нового агента в словарь `AI_CHOICES` в `src/specify_cli/__init__.py`:
 
 ```python
 AI_CHOICES = {
@@ -55,11 +55,11 @@ AI_CHOICES = {
     "cursor": "Cursor",
     "qwen": "Qwen Code",
     "opencode": "opencode",
-    "windsurf": "Windsurf"  # Add new agent here
+    "windsurf": "Windsurf"  # Добавьте нового агента здесь
 }
 ```
 
-Also update the `agent_folder_map` in the same file to include the new agent's folder for the security notice:
+Также обновите `agent_folder_map` в том же файле, чтобы включить папку нового агента для уведомления о безопасности:
 
 ```python
 agent_folder_map = {
@@ -69,204 +69,204 @@ agent_folder_map = {
     "qwen": ".qwen/",
     "opencode": ".opencode/",
     "codex": ".codex/",
-    "windsurf": ".windsurf/",  # Add new agent folder here
+    "windsurf": ".windsurf/",  # Добавьте папку нового агента здесь
     "kilocode": ".kilocode/",
     "auggie": ".auggie/",
     "copilot": ".github/"
 }
 ```
 
-#### 2. Update CLI Help Text
+#### 2. Обновите текст справки CLI
 
-Update all help text and examples to include the new agent:
+Обновите весь текст справки и примеры, чтобы включить нового агента:
 
-- Command option help: `--ai` parameter description
-- Function docstrings and examples
-- Error messages with agent lists
+- Справка по опции команды: описание параметра `--ai`
+- Строки документации функций и примеры
+- Сообщения об ошибках со списками агентов
 
-#### 3. Update README Documentation
+#### 3. Обновите документацию README
 
-Update the **Supported AI Agents** section in `README.md` to include the new agent:
+Обновите раздел **Поддерживаемые ИИ-агенты** в `README_RU.md`, чтобы включить нового агента:
 
-- Add the new agent to the table with appropriate support level (Full/Partial)
-- Include the agent's official website link
-- Add any relevant notes about the agent's implementation
-- Ensure the table formatting remains aligned and consistent
+- Добавьте нового агента в таблицу с соответствующим уровнем поддержки (Полная/Частичная)
+- Включите ссылку на официальный веб-сайт агента
+- Добавьте любые релевантные примечания о реализации агента
+- Убедитесь, что форматирование таблицы остается выровненным и согласованным
 
-#### 4. Update Release Package Script
+#### 4. Обновите скрипт пакета релиза
 
-Modify `.github/workflows/scripts/create-release-packages.sh`:
+Измените `.github/workflows/scripts/create-release-packages.sh`:
 
-##### Add to ALL_AGENTS array:
+##### Добавьте в массив ALL_AGENTS:
 ```bash
 ALL_AGENTS=(claude gemini copilot cursor qwen opencode windsurf)
 ```
 
-##### Add case statement for directory structure:
+##### Добавьте оператор case для структуры директории:
 ```bash
 case $agent in
-  # ... existing cases ...
+  # ... существующие случаи ...
   windsurf)
     mkdir -p "$base_dir/.windsurf/workflows"
     generate_commands windsurf md "\$ARGUMENTS" "$base_dir/.windsurf/workflows" "$script" ;;
 esac
 ```
 
-#### 4. Update GitHub Release Script
+#### 4. Обновите скрипт GitHub релиза
 
-Modify `.github/workflows/scripts/create-github-release.sh` to include the new agent's packages:
+Измените `.github/workflows/scripts/create-github-release.sh`, чтобы включить пакеты нового агента:
 
 ```bash
 gh release create "$VERSION" \
-  # ... existing packages ...
+  # ... существующие пакеты ...
   .genreleases/spec-kit-template-windsurf-sh-"$VERSION".zip \
   .genreleases/spec-kit-template-windsurf-ps-"$VERSION".zip \
-  # Add new agent packages here
+  # Добавьте пакеты нового агента здесь
 ```
 
-#### 5. Update Agent Context Scripts
+#### 5. Обновите скрипты контекста агента
 
-##### Bash script (`scripts/bash/update-agent-context.sh`):
+##### Bash скрипт (`scripts/bash/update-agent-context.sh`):
 
-Add file variable:
+Добавьте переменную файла:
 ```bash
 WINDSURF_FILE="$REPO_ROOT/.windsurf/rules/specify-rules.md"
 ```
 
-Add to case statement:
+Добавьте в оператор case:
 ```bash
 case "$AGENT_TYPE" in
-  # ... existing cases ...
+  # ... существующие случаи ...
   windsurf) update_agent_file "$WINDSURF_FILE" "Windsurf" ;;
   "") 
-    # ... existing checks ...
+    # ... существующие проверки ...
     [ -f "$WINDSURF_FILE" ] && update_agent_file "$WINDSURF_FILE" "Windsurf";
-    # Update default creation condition
+    # Обновите условие создания по умолчанию
     ;;
 esac
 ```
 
-##### PowerShell script (`scripts/powershell/update-agent-context.ps1`):
+##### PowerShell скрипт (`scripts/powershell/update-agent-context.ps1`):
 
-Add file variable:
+Добавьте переменную файла:
 ```powershell
 $windsurfFile = Join-Path $repoRoot '.windsurf/rules/specify-rules.md'
 ```
 
-Add to switch statement:
+Добавьте в оператор switch:
 ```powershell
 switch ($AgentType) {
-    # ... existing cases ...
+    # ... существующие случаи ...
     'windsurf' { Update-AgentFile $windsurfFile 'Windsurf' }
     '' {
         foreach ($pair in @(
-            # ... existing pairs ...
+            # ... существующие пары ...
             @{file=$windsurfFile; name='Windsurf'}
         )) {
             if (Test-Path $pair.file) { Update-AgentFile $pair.file $pair.name }
         }
-        # Update default creation condition
+        # Обновите условие создания по умолчанию
     }
 }
 ```
 
-#### 6. Update CLI Tool Checks (Optional)
+#### 6. Обновите проверки CLI-инструментов (Необязательно)
 
-For agents that require CLI tools, add checks in the `check()` command and agent validation:
+Для агентов, которые требуют CLI-инструменты, добавьте проверки в команду `check()` и валидацию агента:
 
 ```python
-# In check() command
-tracker.add("windsurf", "Windsurf IDE (optional)")
+# В команде check()
+tracker.add("windsurf", "Windsurf IDE (необязательно)")
 windsurf_ok = check_tool_for_tracker("windsurf", "https://windsurf.com/", tracker)
 
-# In init validation (only if CLI tool required)
+# В валидации init (только если требуется CLI-инструмент)
 elif selected_ai == "windsurf":
-    if not check_tool("windsurf", "Install from: https://windsurf.com/"):
-        console.print("[red]Error:[/red] Windsurf CLI is required for Windsurf projects")
+    if not check_tool("windsurf", "Установить с: https://windsurf.com/"):
+        console.print("[red]Ошибка:[/red] Windsurf CLI требуется для проектов Windsurf")
         agent_tool_missing = True
 ```
 
-**Note**: Skip CLI checks for IDE-based agents (Copilot, Windsurf).
+**Примечание**: Пропустите проверки CLI для агентов на основе IDE (Copilot, Windsurf).
 
-## Agent Categories
+## Категории агентов
 
-### CLI-Based Agents
-Require a command-line tool to be installed:
-- **Claude Code**: `claude` CLI
-- **Gemini CLI**: `gemini` CLI  
-- **Cursor**: `cursor-agent` CLI
-- **Qwen Code**: `qwen` CLI
-- **opencode**: `opencode` CLI
+### Агенты на основе CLI
+Требуют установки инструмента командной строки:
+- **Claude Code**: CLI `claude`
+- **Gemini CLI**: CLI `gemini`  
+- **Cursor**: CLI `cursor-agent`
+- **Qwen Code**: CLI `qwen`
+- **opencode**: CLI `opencode`
 
-### IDE-Based Agents
-Work within integrated development environments:
-- **GitHub Copilot**: Built into VS Code/compatible editors
-- **Windsurf**: Built into Windsurf IDE
+### Агенты на основе IDE
+Работают в интегрированных средах разработки:
+- **GitHub Copilot**: Встроен в VS Code/совместимые редакторы
+- **Windsurf**: Встроен в Windsurf IDE
 
-## Command File Formats
+## Форматы командных файлов
 
-### Markdown Format
-Used by: Claude, Cursor, opencode, Windsurf
+### Формат Markdown
+Используется: Claude, Cursor, opencode, Windsurf
 
 ```markdown
 ---
-description: "Command description"
+description: "Описание команды"
 ---
 
-Command content with {SCRIPT} and $ARGUMENTS placeholders.
+Содержимое команды с заполнителями {SCRIPT} и $ARGUMENTS.
 ```
 
-### TOML Format
-Used by: Gemini, Qwen
+### Формат TOML
+Используется: Gemini, Qwen
 
 ```toml
-description = "Command description"
+description = "Описание команды"
 
 prompt = """
-Command content with {SCRIPT} and {{args}} placeholders.
+Содержимое команды с заполнителями {SCRIPT} и {{args}}.
 """
 ```
 
-## Directory Conventions
+## Соглашения директорий
 
-- **CLI agents**: Usually `.<agent-name>/commands/`
-- **IDE agents**: Follow IDE-specific patterns:
+- **CLI агенты**: Обычно `.<имя-агента>/commands/`
+- **IDE агенты**: Следуют специфичным для IDE паттернам:
   - Copilot: `.github/prompts/`
   - Cursor: `.cursor/commands/`
   - Windsurf: `.windsurf/workflows/`
 
-## Argument Patterns
+## Паттерны аргументов
 
-Different agents use different argument placeholders:
-- **Markdown/prompt-based**: `$ARGUMENTS`
-- **TOML-based**: `{{args}}`
-- **Script placeholders**: `{SCRIPT}` (replaced with actual script path)
-- **Agent placeholders**: `__AGENT__` (replaced with agent name)
+Разные агенты используют разные заполнители аргументов:
+- **На основе Markdown/промптов**: `$ARGUMENTS`
+- **На основе TOML**: `{{args}}`
+- **Заполнители скриптов**: `{SCRIPT}` (заменяется на фактический путь скрипта)
+- **Заполнители агентов**: `__AGENT__` (заменяется на имя агента)
 
-## Testing New Agent Integration
+## Тестирование интеграции нового агента
 
-1. **Build test**: Run package creation script locally
-2. **CLI test**: Test `specify init --ai <agent>` command
-3. **File generation**: Verify correct directory structure and files
-4. **Command validation**: Ensure generated commands work with the agent
-5. **Context update**: Test agent context update scripts
+1. **Тест сборки**: Запустите скрипт создания пакета локально
+2. **Тест CLI**: Протестируйте команду `specify init --ai <агент>`
+3. **Генерация файлов**: Проверьте правильную структуру директорий и файлы
+4. **Валидация команд**: Убедитесь, что сгенерированные команды работают с агентом
+5. **Обновление контекста**: Протестируйте скрипты обновления контекста агента
 
-## Common Pitfalls
+## Общие подводные камни
 
-1. **Forgetting update scripts**: Both bash and PowerShell scripts must be updated
-2. **Missing CLI checks**: Only add for agents that actually have CLI tools
-3. **Wrong argument format**: Use correct placeholder format for each agent type
-4. **Directory naming**: Follow agent-specific conventions exactly
-5. **Help text inconsistency**: Update all user-facing text consistently
+1. **Забывание скриптов обновления**: Должны быть обновлены как bash, так и PowerShell скрипты
+2. **Отсутствующие проверки CLI**: Добавляйте только для агентов, которые действительно имеют CLI-инструменты
+3. **Неправильный формат аргументов**: Используйте правильный формат заполнителя для каждого типа агента
+4. **Именование директорий**: Точно следуйте специфичным для агента соглашениям
+5. **Несогласованность текста справки**: Обновляйте весь пользовательский текст согласованно
 
-## Future Considerations
+## Будущие соображения
 
-When adding new agents:
-- Consider the agent's native command/workflow patterns
-- Ensure compatibility with the Spec-Driven Development process
-- Document any special requirements or limitations
-- Update this guide with lessons learned
+При добавлении новых агентов:
+- Рассмотрите нативные паттерны команд/рабочих процессов агента
+- Обеспечьте совместимость с процессом спецификационно-ориентированной разработки
+- Документируйте любые специальные требования или ограничения
+- Обновляйте это руководство с извлеченными уроками
 
 ---
 
-*This documentation should be updated whenever new agents are added to maintain accuracy and completeness.*
+*Эта документация должна обновляться всякий раз, когда добавляются новые агенты, для поддержания точности и полноты.*

@@ -1,88 +1,88 @@
-# Installation Guide
+# Руководство по установке
 
-## Prerequisites
+## Предварительные требования
 
-- **Linux/macOS** (or Windows; PowerShell scripts now supported without WSL)
-- AI coding agent: [Claude Code](https://www.anthropic.com/claude-code), [GitHub Copilot](https://code.visualstudio.com/), or [Gemini CLI](https://github.com/google-gemini/gemini-cli)
-- [uv](https://docs.astral.sh/uv/) for package management
+- **Linux/macOS** (или Windows; скрипты PowerShell теперь поддерживаются без WSL)
+- ИИ-агент кодирования: [Claude Code](https://www.anthropic.com/claude-code), [GitHub Copilot](https://code.visualstudio.com/), или [Gemini CLI](https://github.com/google-gemini/gemini-cli)
+- [uv](https://docs.astral.sh/uv/) для управления пакетами
 - [Python 3.11+](https://www.python.org/downloads/)
 - [Git](https://git-scm.com/downloads)
 
-## Installation
+## Установка
 
-### Initialize a New Project
+### Инициализация нового проекта
 
-The easiest way to get started is to initialize a new project:
+Самый простой способ начать - инициализировать новый проект:
 
 ```bash
-uvx --from git+https://github.com/github/spec-kit.git specify init <PROJECT_NAME>
+uvx --from git+https://github.com/github/spec-kit.git specify init <НАЗВАНИЕ_ПРОЕКТА>
 ```
 
-Or initialize in the current directory:
+Или инициализировать в текущей директории:
 
 ```bash
 uvx --from git+https://github.com/github/spec-kit.git specify init .
-# or use the --here flag
+# или используйте флаг --here
 uvx --from git+https://github.com/github/spec-kit.git specify init --here
 ```
 
-### Specify AI Agent
+### Указание ИИ-агента
 
-You can proactively specify your AI agent during initialization:
-
-```bash
-uvx --from git+https://github.com/github/spec-kit.git specify init <project_name> --ai claude
-uvx --from git+https://github.com/github/spec-kit.git specify init <project_name> --ai gemini
-uvx --from git+https://github.com/github/spec-kit.git specify init <project_name> --ai copilot
-```
-
-### Specify Script Type (Shell vs PowerShell)
-
-All automation scripts now have both Bash (`.sh`) and PowerShell (`.ps1`) variants.
-
-Auto behavior:
-- Windows default: `ps`
-- Other OS default: `sh`
-- Interactive mode: you'll be prompted unless you pass `--script`
-
-Force a specific script type:
-```bash
-uvx --from git+https://github.com/github/spec-kit.git specify init <project_name> --script sh
-uvx --from git+https://github.com/github/spec-kit.git specify init <project_name> --script ps
-```
-
-### Ignore Agent Tools Check
-
-If you prefer to get the templates without checking for the right tools:
+Вы можете заранее указать ваш ИИ-агент во время инициализации:
 
 ```bash
-uvx --from git+https://github.com/github/spec-kit.git specify init <project_name> --ai claude --ignore-agent-tools
+uvx --from git+https://github.com/github/spec-kit.git specify init <название_проекта> --ai claude
+uvx --from git+https://github.com/github/spec-kit.git specify init <название_проекта> --ai gemini
+uvx --from git+https://github.com/github/spec-kit.git specify init <название_проекта> --ai copilot
 ```
 
-## Verification
+### Указание типа скрипта (Shell vs PowerShell)
 
-After initialization, you should see the following commands available in your AI agent:
-- `/specify` - Create specifications
-- `/plan` - Generate implementation plans  
-- `/tasks` - Break down into actionable tasks
+Все скрипты автоматизации теперь имеют варианты как для Bash (`.sh`), так и для PowerShell (`.ps1`).
 
-The `.specify/scripts` directory will contain both `.sh` and `.ps1` scripts.
+Автоматическое поведение:
+- Windows по умолчанию: `ps`
+- Другие ОС по умолчанию: `sh`
+- Интерактивный режим: вам будет предложено выбрать, если вы не передадите `--script`
 
-## Troubleshooting
+Принудительно указать конкретный тип скрипта:
+```bash
+uvx --from git+https://github.com/github/spec-kit.git specify init <название_проекта> --script sh
+uvx --from git+https://github.com/github/spec-kit.git specify init <название_проекта> --script ps
+```
 
-### Git Credential Manager on Linux
+### Игнорирование проверки инструментов агента
 
-If you're having issues with Git authentication on Linux, you can install Git Credential Manager:
+Если вы предпочитаете получить шаблоны без проверки правильных инструментов:
+
+```bash
+uvx --from git+https://github.com/github/spec-kit.git specify init <название_проекта> --ai claude --ignore-agent-tools
+```
+
+## Проверка
+
+После инициализации вы должны увидеть следующие команды, доступные в вашем ИИ-агенте:
+- `/specify` - Создание спецификаций
+- `/plan` - Генерация планов реализации  
+- `/tasks` - Разбивка на выполнимые задачи
+
+Директория `.specify/scripts` будет содержать как `.sh`, так и `.ps1` скрипты.
+
+## Устранение неполадок
+
+### Git Credential Manager на Linux
+
+Если у вас проблемы с аутентификацией Git на Linux, вы можете установить Git Credential Manager:
 
 ```bash
 #!/usr/bin/env bash
 set -e
-echo "Downloading Git Credential Manager v2.6.1..."
+echo "Загрузка Git Credential Manager v2.6.1..."
 wget https://github.com/git-ecosystem/git-credential-manager/releases/download/v2.6.1/gcm-linux_amd64.2.6.1.deb
-echo "Installing Git Credential Manager..."
+echo "Установка Git Credential Manager..."
 sudo dpkg -i gcm-linux_amd64.2.6.1.deb
-echo "Configuring Git to use GCM..."
+echo "Настройка Git для использования GCM..."
 git config --global credential.helper manager
-echo "Cleaning up..."
+echo "Очистка..."
 rm gcm-linux_amd64.2.6.1.deb
 ```

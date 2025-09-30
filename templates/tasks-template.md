@@ -1,127 +1,291 @@
-# Tasks: [FEATURE NAME]
+# Задачи реализации: [ФУНКЦИЯ]
 
-**Input**: Design documents from `/specs/[###-feature-name]/`
-**Prerequisites**: plan.md (required), research.md, data-model.md, contracts/
+**Ветка**: `[###-название-функции]` | **Дата**: [ДАТА] | **План**: [ссылка]
+**Входные данные**: План реализации из `/specs/[###-название-функции]/plan.md`
 
-## Execution Flow (main)
+## Поток выполнения (область команды /tasks)
 ```
-1. Load plan.md from feature directory
-   → If not found: ERROR "No implementation plan found"
-   → Extract: tech stack, libraries, structure
-2. Load optional design documents:
-   → data-model.md: Extract entities → model tasks
-   → contracts/: Each file → contract test task
-   → research.md: Extract decisions → setup tasks
-3. Generate tasks by category:
-   → Setup: project init, dependencies, linting
-   → Tests: contract tests, integration tests
-   → Core: models, services, CLI commands
-   → Integration: DB, middleware, logging
-   → Polish: unit tests, performance, docs
-4. Apply task rules:
-   → Different files = mark [P] for parallel
-   → Same file = sequential (no [P])
-   → Tests before implementation (TDD)
-5. Number tasks sequentially (T001, T002...)
-6. Generate dependency graph
-7. Create parallel execution examples
-8. Validate task completeness:
-   → All contracts have tests?
-   → All entities have models?
-   → All endpoints implemented?
-9. Return: SUCCESS (tasks ready for execution)
+1. Загрузить план реализации из пути входных данных
+   → Если не найден: ОШИБКА "Нет плана реализации по адресу {путь}"
+2. Проверить готовность плана
+   → Если отсутствуют ключевые разделы: ОШИБКА "План неполный"
+   → Если есть неразрешенные ТРЕБУЕТ УТОЧНЕНИЯ: ОШИБКА "Решите неопределенности в плане"
+3. Извлечь техническую архитектуру и компоненты из плана
+4. Создать иерархическую разбивку задач
+   → Группировать по компонентам/слоям
+   → Идентифицировать зависимости
+   → Отметить возможности параллелизма
+5. Для каждой задачи определить:
+   → Четкие критерии приемки
+   → Необходимые файлы/изменения
+   → Тестовые требования
+   → Временные оценки
+6. Валидировать полноту задач против спецификации
+7. Организовать задачи в логическую последовательность выполнения
+8. Вернуть: УСПЕХ (готов для /implement)
 ```
 
-## Format: `[ID] [P?] Description`
-- **[P]**: Can run in parallel (different files, no dependencies)
-- Include exact file paths in descriptions
+---
 
-## Path Conventions
-- **Single project**: `src/`, `tests/` at repository root
-- **Web app**: `backend/src/`, `frontend/src/`
-- **Mobile**: `api/src/`, `ios/src/` or `android/src/`
-- Paths shown below assume single project - adjust based on plan.md structure
+## 📋 Обзор задач
 
-## Phase 3.1: Setup
-- [ ] T001 Create project structure per implementation plan
-- [ ] T002 Initialize [language] project with [framework] dependencies
-- [ ] T003 [P] Configure linting and formatting tools
+### Резюме реализации
+[Краткое описание того, что будет построено на основе плана]
 
-## Phase 3.2: Tests First (TDD) ⚠️ MUST COMPLETE BEFORE 3.3
-**CRITICAL: These tests MUST be written and MUST FAIL before ANY implementation**
-- [ ] T004 [P] Contract test POST /api/users in tests/contract/test_users_post.py
-- [ ] T005 [P] Contract test GET /api/users/{id} in tests/contract/test_users_get.py
-- [ ] T006 [P] Integration test user registration in tests/integration/test_registration.py
-- [ ] T007 [P] Integration test auth flow in tests/integration/test_auth.py
+### Общая оценка
+- **Общее количество задач**: [число]
+- **Оценочное время**: [временной диапазон]
+- **Уровень сложности**: [Низкий/Средний/Высокий]
 
-## Phase 3.3: Core Implementation (ONLY after tests are failing)
-- [ ] T008 [P] User model in src/models/user.py
-- [ ] T009 [P] UserService CRUD in src/services/user_service.py
-- [ ] T010 [P] CLI --create-user in src/cli/user_commands.py
-- [ ] T011 POST /api/users endpoint
-- [ ] T012 GET /api/users/{id} endpoint
-- [ ] T013 Input validation
-- [ ] T014 Error handling and logging
+### Ключевые вехи
+1. **[Веха 1]**: [Описание и критерии завершения]
+2. **[Веха 2]**: [Описание и критерии завершения]
+3. **[Веха 3]**: [Описание и критерии завершения]
 
-## Phase 3.4: Integration
-- [ ] T015 Connect UserService to DB
-- [ ] T016 Auth middleware
-- [ ] T017 Request/response logging
-- [ ] T018 CORS and security headers
+---
 
-## Phase 3.5: Polish
-- [ ] T019 [P] Unit tests for validation in tests/unit/test_validation.py
-- [ ] T020 Performance tests (<200ms)
-- [ ] T021 [P] Update docs/api.md
-- [ ] T022 Remove duplication
-- [ ] T023 Run manual-testing.md
+## 🏗️ Фазы реализации
 
-## Dependencies
-- Tests (T004-T007) before implementation (T008-T014)
-- T008 blocks T009, T015
-- T016 blocks T018
-- Implementation before polish (T019-T023)
+### Фаза 1: Настройка и основы
+**Цель**: Установить базовую структуру проекта и основные компоненты
 
-## Parallel Example
-```
-# Launch T004-T007 together:
-Task: "Contract test POST /api/users in tests/contract/test_users_post.py"
-Task: "Contract test GET /api/users/{id} in tests/contract/test_users_get.py"
-Task: "Integration test registration in tests/integration/test_registration.py"
-Task: "Integration test auth in tests/integration/test_auth.py"
+#### Задача 1.1: Настройка проекта
+**Описание**: [Что нужно настроить]
+**Критерии приемки**:
+- [ ] [Конкретный результат 1]
+- [ ] [Конкретный результат 2]
+- [ ] [Конкретный результат 3]
+
+**Файлы для создания/изменения**:
+- `[путь/к/файлу1]`
+- `[путь/к/файлу2]`
+
+**Команды для выполнения**:
+```bash
+[команда1]
+[команда2]
 ```
 
-## Notes
-- [P] tasks = different files, no dependencies
-- Verify tests fail before implementing
-- Commit after each task
-- Avoid: vague tasks, same file conflicts
+**Тесты**:
+- [ ] [Тестовый сценарий 1]
+- [ ] [Тестовый сценарий 2]
 
-## Task Generation Rules
-*Applied during main() execution*
+**Оценка времени**: [время]
+**Зависимости**: Нет
+**Может выполняться параллельно с**: [другие задачи, если применимо]
 
-1. **From Contracts**:
-   - Each contract file → contract test task [P]
-   - Each endpoint → implementation task
-   
-2. **From Data Model**:
-   - Each entity → model creation task [P]
-   - Relationships → service layer tasks
-   
-3. **From User Stories**:
-   - Each story → integration test [P]
-   - Quickstart scenarios → validation tasks
+---
 
-4. **Ordering**:
-   - Setup → Tests → Models → Services → Endpoints → Polish
-   - Dependencies block parallel execution
+#### Задача 1.2: [Название задачи]
+**Описание**: [Что нужно реализовать]
+**Критерии приемки**:
+- [ ] [Конкретный результат 1]
+- [ ] [Конкретный результат 2]
 
-## Validation Checklist
-*GATE: Checked by main() before returning*
+**Файлы для создания/изменения**:
+- `[путь/к/файлу1]`
+- `[путь/к/файлу2]`
 
-- [ ] All contracts have corresponding tests
-- [ ] All entities have model tasks
-- [ ] All tests come before implementation
-- [ ] Parallel tasks truly independent
-- [ ] Each task specifies exact file path
-- [ ] No task modifies same file as another [P] task
+**Тесты**:
+- [ ] [Тестовый сценарий 1]
+- [ ] [Тестовый сценарий 2]
+
+**Оценка времени**: [время]
+**Зависимости**: Задача 1.1
+**Может выполняться параллельно с**: [другие задачи, если применимо]
+
+---
+
+### Фаза 2: Основная функциональность
+**Цель**: Реализовать основные функции, определенные в спецификации
+
+#### Задача 2.1: [Название задачи]
+**Описание**: [Что нужно реализовать]
+**Критерии приемки**:
+- [ ] [Конкретный результат 1]
+- [ ] [Конкретный результат 2]
+- [ ] [Конкретный результат 3]
+
+**Файлы для создания/изменения**:
+- `[путь/к/файлу1]`
+- `[путь/к/файлу2]`
+
+**Тесты**:
+- [ ] [Тестовый сценарий 1]
+- [ ] [Тестовый сценарий 2]
+
+**Оценка времени**: [время]
+**Зависимости**: [предыдущие задачи]
+**Может выполняться параллельно с**: [другие задачи, если применимо]
+
+---
+
+#### Задача 2.2: [Название задачи]
+**Описание**: [Что нужно реализовать]
+**Критерии приемки**:
+- [ ] [Конкретный результат 1]
+- [ ] [Конкретный результат 2]
+
+**Файлы для создания/изменения**:
+- `[путь/к/файлу1]`
+- `[путь/к/файлу2]`
+
+**Тесты**:
+- [ ] [Тестовый сценарий 1]
+- [ ] [Тестовый сценарий 2]
+
+**Оценка времени**: [время]
+**Зависимости**: [предыдущие задачи]
+**Может выполняться параллельно с**: [другие задачи, если применимо]
+
+---
+
+### Фаза 3: Интеграция и полировка
+**Цель**: Интегрировать компоненты и добавить финальные штрихи
+
+#### Задача 3.1: [Название задачи]
+**Описание**: [Что нужно интегрировать/отполировать]
+**Критерии приемки**:
+- [ ] [Конкретный результат 1]
+- [ ] [Конкретный результат 2]
+
+**Файлы для создания/изменения**:
+- `[путь/к/файлу1]`
+- `[путь/к/файлу2]`
+
+**Тесты**:
+- [ ] [Интеграционный тест 1]
+- [ ] [E2E тест 1]
+
+**Оценка времени**: [время]
+**Зависимости**: [предыдущие задачи]
+**Может выполняться параллельно с**: [другие задачи, если применимо]
+
+---
+
+## 🧪 Стратегия тестирования
+
+### Подход к тестированию
+**Методология**: [TDD, BDD, или другая]
+**Уровни тестирования**:
+- **Модульные тесты**: [Описание и инструменты]
+- **Интеграционные тесты**: [Описание и инструменты]
+- **E2E тесты**: [Описание и инструменты]
+
+### Покрытие тестами
+**Цель покрытия**: [процент]
+**Критические области для тестирования**:
+- [Область 1]
+- [Область 2]
+- [Область 3]
+
+### Инструменты тестирования
+- **Фреймворк тестирования**: [например, Jest, pytest, JUnit]
+- **Инструменты мокирования**: [например, Sinon, unittest.mock]
+- **E2E инструменты**: [например, Cypress, Selenium, Playwright]
+
+---
+
+## 📊 Отслеживание зависимостей
+
+### Карта зависимостей
+```
+Задача 1.1 → Задача 1.2 → Задача 2.1
+                      ↘
+                        Задача 2.2 → Задача 3.1
+                      ↗
+Задача 1.3 ────────────
+```
+
+### Критический путь
+[Последовательность задач, которая определяет минимальное время завершения]
+
+### Возможности параллелизма
+**Параллельная группа 1**:
+- Задача [X]
+- Задача [Y]
+
+**Параллельная группа 2**:
+- Задача [A]
+- Задача [B]
+
+---
+
+## 🔍 Критерии качества
+
+### Стандарты кода
+- [ ] Код соответствует стилевым рекомендациям проекта
+- [ ] Все функции имеют соответствующую документацию
+- [ ] Нет предупреждений линтера
+- [ ] Покрытие тестами соответствует целям
+
+### Критерии производительности
+- [ ] [Конкретная метрика производительности 1]
+- [ ] [Конкретная метрика производительности 2]
+- [ ] [Конкретная метрика производительности 3]
+
+### Критерии безопасности
+- [ ] [Требование безопасности 1]
+- [ ] [Требование безопасности 2]
+- [ ] [Требование безопасности 3]
+
+---
+
+## 🚀 Критерии готовности к развертыванию
+
+### Функциональная готовность
+- [ ] Все пользовательские сценарии из спецификации работают
+- [ ] Все критерии приемки выполнены
+- [ ] Обработка ошибок реализована
+- [ ] Крайние случаи обработаны
+
+### Техническая готовность
+- [ ] Все тесты проходят
+- [ ] Производительность соответствует требованиям
+- [ ] Безопасность проверена
+- [ ] Документация завершена
+
+### Операционная готовность
+- [ ] Логирование реализовано
+- [ ] Мониторинг настроен
+- [ ] Процедуры развертывания документированы
+- [ ] Процедуры отката готовы
+
+---
+
+## 📝 Примечания по реализации
+
+### Важные соображения
+- [Ключевое соображение 1]
+- [Ключевое соображение 2]
+- [Ключевое соображение 3]
+
+### Потенциальные подводные камни
+- **[Подводный камень 1]**: [Описание и как избежать]
+- **[Подводный камень 2]**: [Описание и как избежать]
+
+### Возможности оптимизации
+- [Область для будущей оптимизации 1]
+- [Область для будущей оптимизации 2]
+
+---
+
+## ✅ Контрольный список готовности к реализации
+
+### Предварительные условия
+- [ ] Спецификация функции завершена и одобрена
+- [ ] План реализации детализирован и проверен
+- [ ] Все зависимости идентифицированы
+- [ ] Среда разработки настроена
+
+### Готовность задач
+- [ ] Все задачи имеют четкие критерии приемки
+- [ ] Зависимости задач отображены
+- [ ] Временные оценки разумны
+- [ ] Стратегия тестирования определена
+
+### Готовность команды
+- [ ] Роли и ответственности назначены
+- [ ] Необходимые навыки доступны
+- [ ] Инструменты и доступы настроены
+- [ ] Процесс коммуникации установлен

@@ -1,116 +1,209 @@
-# Feature Specification: [FEATURE NAME]
+# Спецификация функции: [НАЗВАНИЕ ФУНКЦИИ]
 
-**Feature Branch**: `[###-feature-name]`  
-**Created**: [DATE]  
-**Status**: Draft  
-**Input**: User description: "$ARGUMENTS"
+**Ветка функции**: `[###-название-функции]`  
+**Создано**: [ДАТА]  
+**Статус**: Черновик  
+**Входные данные**: Описание пользователя: "$ARGUMENTS"
 
-## Execution Flow (main)
+## Поток выполнения (основной)
 ```
-1. Parse user description from Input
-   → If empty: ERROR "No feature description provided"
-2. Extract key concepts from description
-   → Identify: actors, actions, data, constraints
-3. For each unclear aspect:
-   → Mark with [NEEDS CLARIFICATION: specific question]
-4. Fill User Scenarios & Testing section
-   → If no clear user flow: ERROR "Cannot determine user scenarios"
-5. Generate Functional Requirements
-   → Each requirement must be testable
-   → Mark ambiguous requirements
-6. Identify Key Entities (if data involved)
-7. Run Review Checklist
-   → If any [NEEDS CLARIFICATION]: WARN "Spec has uncertainties"
-   → If implementation details found: ERROR "Remove tech details"
-8. Return: SUCCESS (spec ready for planning)
+1. Парсинг описания пользователя из входных данных
+   → Если пусто: ОШИБКА "Описание функции не предоставлено"
+2. Извлечение ключевых концепций из описания
+   → Идентификация: акторы, действия, данные, ограничения
+3. Для каждого неясного аспекта:
+   → Отметить как [ТРЕБУЕТ УТОЧНЕНИЯ: конкретный вопрос]
+4. Заполнить раздел Пользовательские сценарии и тестирование
+   → Если нет четкого пользовательского потока: ОШИБКА "Невозможно определить пользовательские сценарии"
+5. Сгенерировать функциональные требования
+   → Каждое требование должно быть тестируемым
+   → Отметить неоднозначные требования
+6. Идентифицировать ключевые сущности (если задействованы данные)
+7. Выполнить контрольный список проверки
+   → Если есть [ТРЕБУЕТ УТОЧНЕНИЯ]: ПРЕДУПРЕЖДЕНИЕ "Спецификация имеет неопределенности"
+   → Если найдены детали реализации: ОШИБКА "Удалить технические детали"
+8. Вернуть: УСПЕХ (спецификация готова для планирования)
 ```
 
 ---
 
-## ⚡ Quick Guidelines
-- ✅ Focus on WHAT users need and WHY
-- ❌ Avoid HOW to implement (no tech stack, APIs, code structure)
-- 👥 Written for business stakeholders, not developers
+## ⚡ Краткие рекомендации
+- ✅ Сосредоточьтесь на ЧТО нужно пользователям и ЗАЧЕМ
+- ❌ Избегайте КАК реализовать (никакого технологического стека, API, структуры кода)
+- 👥 Написано для бизнес-заинтересованных сторон, а не разработчиков
 
-### Section Requirements
-- **Mandatory sections**: Must be completed for every feature
-- **Optional sections**: Include only when relevant to the feature
-- When a section doesn't apply, remove it entirely (don't leave as "N/A")
+### Требования к разделам
+- **Обязательные разделы**: Должны быть заполнены для каждой функции
+- **Необязательные разделы**: Включать только когда релевантно для функции
+- Когда раздел не применим, удалите его полностью (не оставляйте как "Н/П")
 
-### For AI Generation
-When creating this spec from a user prompt:
-1. **Mark all ambiguities**: Use [NEEDS CLARIFICATION: specific question] for any assumption you'd need to make
-2. **Don't guess**: If the prompt doesn't specify something (e.g., "login system" without auth method), mark it
-3. **Think like a tester**: Every vague requirement should fail the "testable and unambiguous" checklist item
-4. **Common underspecified areas**:
-   - User types and permissions
-   - Data retention/deletion policies  
-   - Performance targets and scale
-   - Error handling behaviors
-   - Integration requirements
-   - Security/compliance needs
-
----
-
-## User Scenarios & Testing *(mandatory)*
-
-### Primary User Story
-[Describe the main user journey in plain language]
-
-### Acceptance Scenarios
-1. **Given** [initial state], **When** [action], **Then** [expected outcome]
-2. **Given** [initial state], **When** [action], **Then** [expected outcome]
-
-### Edge Cases
-- What happens when [boundary condition]?
-- How does system handle [error scenario]?
-
-## Requirements *(mandatory)*
-
-### Functional Requirements
-- **FR-001**: System MUST [specific capability, e.g., "allow users to create accounts"]
-- **FR-002**: System MUST [specific capability, e.g., "validate email addresses"]  
-- **FR-003**: Users MUST be able to [key interaction, e.g., "reset their password"]
-- **FR-004**: System MUST [data requirement, e.g., "persist user preferences"]
-- **FR-005**: System MUST [behavior, e.g., "log all security events"]
-
-*Example of marking unclear requirements:*
-- **FR-006**: System MUST authenticate users via [NEEDS CLARIFICATION: auth method not specified - email/password, SSO, OAuth?]
-- **FR-007**: System MUST retain user data for [NEEDS CLARIFICATION: retention period not specified]
-
-### Key Entities *(include if feature involves data)*
-- **[Entity 1]**: [What it represents, key attributes without implementation]
-- **[Entity 2]**: [What it represents, relationships to other entities]
+### Для генерации ИИ
+При создании этой спецификации из пользовательского промпта:
+1. **Отмечайте все неоднозначности**: Используйте [ТРЕБУЕТ УТОЧНЕНИЯ: конкретный вопрос] для любого предположения, которое вам нужно было бы сделать
+2. **Не угадывайте**: Если промпт не указывает что-то (например, "система входа" без метода аутентификации), отметьте это
+3. **Думайте как тестировщик**: Каждое расплывчатое требование должно провалить пункт контрольного списка "тестируемо и однозначно"
+4. **Общие недоопределенные области**:
+   - Типы пользователей и разрешения
+   - Политики хранения/удаления данных  
+   - Цели производительности и масштаб
+   - Поведение при обработке ошибок
+   - Требования интеграции
 
 ---
 
-## Review & Acceptance Checklist
-*GATE: Automated checks run during main() execution*
+## 📋 Обзор функции
 
-### Content Quality
-- [ ] No implementation details (languages, frameworks, APIs)
-- [ ] Focused on user value and business needs
-- [ ] Written for non-technical stakeholders
-- [ ] All mandatory sections completed
+### Цель
+[Краткое описание того, что делает эта функция и почему она нужна]
 
-### Requirement Completeness
-- [ ] No [NEEDS CLARIFICATION] markers remain
-- [ ] Requirements are testable and unambiguous  
-- [ ] Success criteria are measurable
-- [ ] Scope is clearly bounded
-- [ ] Dependencies and assumptions identified
+### Целевые пользователи
+[Кто будет использовать эту функцию]
+
+### Бизнес-ценность
+[Какую проблему это решает или какую ценность предоставляет]
 
 ---
 
-## Execution Status
-*Updated by main() during processing*
+## 👥 Пользовательские сценарии и тестирование
 
-- [ ] User description parsed
-- [ ] Key concepts extracted
-- [ ] Ambiguities marked
-- [ ] User scenarios defined
-- [ ] Requirements generated
-- [ ] Entities identified
-- [ ] Review checklist passed
+### Основные пользовательские потоки
+[Опишите основные способы взаимодействия пользователей с функцией]
+
+**Сценарий 1: [Название]**
+1. [Шаг 1]
+2. [Шаг 2]
+3. [Ожидаемый результат]
+
+**Сценарий 2: [Название]**
+1. [Шаг 1]
+2. [Шаг 2]
+3. [Ожидаемый результат]
+
+### Крайние случаи
+[Необычные или граничные ситуации, которые нужно обработать]
+
+### Критерии приемки
+- [ ] [Конкретный, измеримый результат]
+- [ ] [Конкретный, измеримый результат]
+- [ ] [Конкретный, измеримый результат]
 
 ---
+
+## 📋 Функциональные требования
+
+### Основная функциональность
+1. **[Требование 1]**: [Описание того, что система должна делать]
+2. **[Требование 2]**: [Описание того, что система должна делать]
+3. **[Требование 3]**: [Описание того, что система должна делать]
+
+### Пользовательский интерфейс
+- [Требования к UI/UX, если применимо]
+- [Требования доступности]
+- [Требования отзывчивости]
+
+### Обработка данных
+- [Какие данные нужно хранить/обрабатывать]
+- [Требования валидации данных]
+- [Требования безопасности данных]
+
+### Интеграции
+- [Внешние системы или сервисы, с которыми нужно интегрироваться]
+- [Требования к API]
+
+---
+
+## 🔧 Нефункциональные требования
+
+### Производительность
+- [Время отклика, пропускная способность, и т.д.]
+- [Требования масштабируемости]
+
+### Безопасность
+- [Требования аутентификации/авторизации]
+- [Требования защиты данных]
+
+### Надежность
+- [Требования времени безотказной работы]
+- [Стратегии обработки ошибок]
+
+### Совместимость
+- [Поддерживаемые браузеры/платформы]
+- [Требования обратной совместимости]
+
+---
+
+## 🗂️ Ключевые сущности *(если применимо)*
+
+### [Сущность 1]
+- **Описание**: [Что это представляет]
+- **Атрибуты**: [Ключевые свойства]
+- **Отношения**: [Как связана с другими сущностями]
+
+### [Сущность 2]
+- **Описание**: [Что это представляет]
+- **Атрибуты**: [Ключевые свойства]
+- **Отношения**: [Как связана с другими сущностями]
+
+---
+
+## 🚫 Исключения
+
+### Вне области действия
+- [Что явно НЕ включено в эту функцию]
+- [Функции, которые могут быть добавлены позже]
+
+### Предположения
+- [Предположения о существующих системах или данных]
+- [Предположения о пользовательском поведении]
+
+### Зависимости
+- [Другие функции или системы, от которых это зависит]
+- [Внешние зависимости]
+
+---
+
+## ✅ Контрольный список проверки и приемки
+
+### Полнота спецификации
+- [ ] Все пользовательские сценарии четко определены
+- [ ] Функциональные требования тестируемы и однозначны
+- [ ] Нефункциональные требования измеримы
+- [ ] Крайние случаи идентифицированы и обработаны
+- [ ] Критерии приемки конкретны и проверяемы
+
+### Качество требований
+- [ ] Требования сосредоточены на ЧТО, а не КАК
+- [ ] Нет технических деталей реализации
+- [ ] Язык понятен нетехническим заинтересованным сторонам
+- [ ] Все неоднозначности отмечены для уточнения
+
+### Бизнес-выравнивание
+- [ ] Бизнес-ценность четко сформулирована
+- [ ] Целевые пользователи идентифицированы
+- [ ] Успех измерим
+- [ ] Приоритет понятен
+
+### Готовность к планированию
+- [ ] Спецификация достаточно детальна для технического планирования
+- [ ] Все [ТРЕБУЕТ УТОЧНЕНИЯ] элементы решены
+- [ ] Заинтересованные стороны рассмотрели и одобрили
+- [ ] Готова для команды `/plan`
+
+---
+
+## 📝 Уточнения *(заполняется во время процесса уточнения)*
+
+### Решенные вопросы
+[Вопросы, которые были заданы и отвечены во время уточнения]
+
+### Обновления спецификации
+[Изменения, внесенные на основе уточнений]
+
+---
+
+## 📚 Справочные материалы *(если применимо)*
+
+- [Ссылки на связанную документацию]
+- [Исследования пользователей или данные]
+- [Конкурентный анализ]
+- [Технические ограничения или стандарты]

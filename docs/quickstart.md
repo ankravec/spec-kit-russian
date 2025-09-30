@@ -1,122 +1,122 @@
-# Quick Start Guide
+# Руководство по быстрому старту
 
-This guide will help you get started with Spec-Driven Development using Spec Kit.
+Это руководство поможет вам начать работу со спецификационно-ориентированной разработкой с использованием Spec Kit.
 
-> NEW: All automation scripts now provide both Bash (`.sh`) and PowerShell (`.ps1`) variants. The `specify` CLI auto-selects based on OS unless you pass `--script sh|ps`.
+> НОВОЕ: Все скрипты автоматизации теперь предоставляют варианты как для Bash (`.sh`), так и для PowerShell (`.ps1`). CLI `specify` автоматически выбирает на основе ОС, если вы не передаете `--script sh|ps`.
 
-## The 4-Step Process
+## 4-шаговый процесс
 
-### 1. Install Specify
+### 1. Установите Specify
 
-Initialize your project depending on the coding agent you're using:
-
-```bash
-uvx --from git+https://github.com/github/spec-kit.git specify init <PROJECT_NAME>
-```
-
-Pick script type explicitly (optional):
-```bash
-uvx --from git+https://github.com/github/spec-kit.git specify init <PROJECT_NAME> --script ps  # Force PowerShell
-uvx --from git+https://github.com/github/spec-kit.git specify init <PROJECT_NAME> --script sh  # Force POSIX shell
-```
-
-### 2. Create the Spec
-
-Use the `/specify` command to describe what you want to build. Focus on the **what** and **why**, not the tech stack.
+Инициализируйте ваш проект в зависимости от используемого агента кодирования:
 
 ```bash
-/specify Build an application that can help me organize my photos in separate photo albums. Albums are grouped by date and can be re-organized by dragging and dropping on the main page. Albums are never in other nested albums. Within each album, photos are previewed in a tile-like interface.
+uvx --from git+https://github.com/github/spec-kit.git specify init <НАЗВАНИЕ_ПРОЕКТА>
 ```
 
-### 3. Create a Technical Implementation Plan
+Явно выберите тип скрипта (необязательно):
+```bash
+uvx --from git+https://github.com/github/spec-kit.git specify init <НАЗВАНИЕ_ПРОЕКТА> --script ps  # Принудительно PowerShell
+uvx --from git+https://github.com/github/spec-kit.git specify init <НАЗВАНИЕ_ПРОЕКТА> --script sh  # Принудительно POSIX shell
+```
 
-Use the `/plan` command to provide your tech stack and architecture choices.
+### 2. Создайте спецификацию
+
+Используйте команду `/specify` для описания того, что вы хотите создать. Сосредоточьтесь на **что** и **зачем**, а не на технологическом стеке.
 
 ```bash
-/plan The application uses Vite with minimal number of libraries. Use vanilla HTML, CSS, and JavaScript as much as possible. Images are not uploaded anywhere and metadata is stored in a local SQLite database.
+/specify Создайте приложение, которое поможет мне организовать мои фотографии в отдельные фотоальбомы. Альбомы группируются по дате и могут быть переорганизованы перетаскиванием на главной странице. Альбомы никогда не находятся в других вложенных альбомах. Внутри каждого альбома фотографии предварительно просматриваются в плиточном интерфейсе.
 ```
 
-### 4. Break Down and Implement
+### 3. Создайте технический план реализации
 
-Use `/tasks` to create an actionable task list, then ask your agent to implement the feature.
+Используйте команду `/plan` для указания вашего технологического стека и архитектурных решений.
 
-## Detailed Example: Building Taskify
+```bash
+/plan Приложение использует Vite с минимальным количеством библиотек. Используйте ванильные HTML, CSS и JavaScript как можно больше. Изображения никуда не загружаются, а метаданные хранятся в локальной базе данных SQLite.
+```
 
-Here's a complete example of building a team productivity platform:
+### 4. Разбейте и реализуйте
 
-### Step 1: Define Requirements with `/specify`
+Используйте `/tasks` для создания списка выполнимых задач, затем попросите вашего агента реализовать функцию.
+
+## Подробный пример: Создание Taskify
+
+Вот полный пример создания платформы командной продуктивности:
+
+### Шаг 1: Определите требования с помощью `/specify`
 
 ```text
-Develop Taskify, a team productivity platform. It should allow users to create projects, add team members,
-assign tasks, comment and move tasks between boards in Kanban style. In this initial phase for this feature,
-let's call it "Create Taskify," let's have multiple users but the users will be declared ahead of time, predefined.
-I want five users in two different categories, one product manager and four engineers. Let's create three
-different sample projects. Let's have the standard Kanban columns for the status of each task, such as "To Do,"
-"In Progress," "In Review," and "Done." There will be no login for this application as this is just the very
-first testing thing to ensure that our basic features are set up. For each task in the UI for a task card,
-you should be able to change the current status of the task between the different columns in the Kanban work board.
-You should be able to leave an unlimited number of comments for a particular card. You should be able to, from that task
-card, assign one of the valid users. When you first launch Taskify, it's going to give you a list of the five users to pick
-from. There will be no password required. When you click on a user, you go into the main view, which displays the list of
-projects. When you click on a project, you open the Kanban board for that project. You're going to see the columns.
-You'll be able to drag and drop cards back and forth between different columns. You will see any cards that are
-assigned to you, the currently logged in user, in a different color from all the other ones, so you can quickly
-see yours. You can edit any comments that you make, but you can't edit comments that other people made. You can
-delete any comments that you made, but you can't delete comments anybody else made.
+Разработайте Taskify, платформу командной продуктивности. Она должна позволять пользователям создавать проекты, добавлять участников команды,
+назначать задачи, комментировать и перемещать задачи между досками в стиле Kanban. На этом начальном этапе для этой функции,
+давайте назовем ее "Создать Taskify", давайте иметь несколько пользователей, но пользователи будут объявлены заранее, предопределены.
+Я хочу пять пользователей в двух разных категориях: один продакт-менеджер и четыре инженера. Давайте создадим три
+разных примера проектов. Давайте иметь стандартные колонки Kanban для статуса каждой задачи, такие как "К выполнению",
+"В процессе", "На проверке" и "Выполнено". Для этого приложения не будет входа в систему, поскольку это просто самая первая
+тестовая вещь, чтобы убедиться, что наши основные функции настроены. Для каждой задачи в UI карточки задачи
+вы должны иметь возможность изменить текущий статус задачи между различными колонками на рабочей доске Kanban.
+Вы должны иметь возможность оставлять неограниченное количество комментариев для конкретной карточки. Вы должны иметь возможность
+из этой карточки задачи назначить одного из действительных пользователей. Когда вы впервые запускаете Taskify, он даст вам
+список из пяти пользователей на выбор. Пароль не потребуется. Когда вы нажимаете на пользователя, вы переходите в основной вид,
+который отображает список проектов. Когда вы нажимаете на проект, вы открываете доску Kanban для этого проекта. Вы увидите колонки.
+Вы сможете перетаскивать карточки туда-сюда между различными колонками. Вы увидите любые карточки, которые назначены вам,
+текущему вошедшему пользователю, в другом цвете от всех остальных, чтобы вы могли быстро увидеть свои. Вы можете редактировать
+любые комментарии, которые вы делаете, но не можете редактировать комментарии, которые сделали другие люди. Вы можете удалять
+любые комментарии, которые вы сделали, но не можете удалять комментарии, которые сделал кто-то еще.
 ```
 
-### Step 2: Refine the Specification
+### Шаг 2: Уточните спецификацию
 
-After the initial specification is created, clarify any missing requirements:
+После создания первоначальной спецификации уточните любые недостающие требования:
 
 ```text
-For each sample project or project that you create there should be a variable number of tasks between 5 and 15
-tasks for each one randomly distributed into different states of completion. Make sure that there's at least
-one task in each stage of completion.
+Для каждого примера проекта или проекта, который вы создаете, должно быть переменное количество задач от 5 до 15
+задач для каждого, случайно распределенных по различным состояниям завершения. Убедитесь, что есть хотя бы
+одна задача на каждом этапе завершения.
 ```
 
-Also validate the specification checklist:
+Также проверьте контрольный список спецификации:
 
 ```text
-Read the review and acceptance checklist, and check off each item in the checklist if the feature spec meets the criteria. Leave it empty if it does not.
+Прочитайте контрольный список проверки и принятия и отметьте каждый пункт в списке, если спецификация функции соответствует критериям. Оставьте пустым, если не соответствует.
 ```
 
-### Step 3: Generate Technical Plan with `/plan`
+### Шаг 3: Сгенерируйте технический план с помощью `/plan`
 
-Be specific about your tech stack and technical requirements:
+Будьте конкретными относительно вашего технологического стека и технических требований:
 
 ```text
-We are going to generate this using .NET Aspire, using Postgres as the database. The frontend should use
-Blazor server with drag-and-drop task boards, real-time updates. There should be a REST API created with a projects API,
-tasks API, and a notifications API.
+Мы собираемся сгенерировать это с использованием .NET Aspire, используя Postgres в качестве базы данных. Фронтенд должен использовать
+Blazor server с досками задач с перетаскиванием, обновлениями в реальном времени. Должен быть создан REST API с API проектов,
+API задач и API уведомлений.
 ```
 
-### Step 4: Validate and Implement
+### Шаг 4: Проверьте и реализуйте
 
-Have your AI agent audit the implementation plan:
+Попросите вашего ИИ-агента проверить план реализации:
 
 ```text
-Now I want you to go and audit the implementation plan and the implementation detail files.
-Read through it with an eye on determining whether or not there is a sequence of tasks that you need
-to be doing that are obvious from reading this. Because I don't know if there's enough here.
+Теперь я хочу, чтобы вы пошли и проверили план реализации и файлы деталей реализации.
+Прочитайте их с целью определить, есть ли последовательность задач, которые вам нужно
+выполнять, которые очевидны из чтения этого. Потому что я не знаю, достаточно ли здесь.
 ```
 
-Finally, implement the solution:
+Наконец, реализуйте решение:
 
 ```text
 implement specs/002-create-taskify/plan.md
 ```
 
-## Key Principles
+## Ключевые принципы
 
-- **Be explicit** about what you're building and why
-- **Don't focus on tech stack** during specification phase
-- **Iterate and refine** your specifications before implementation
-- **Validate** the plan before coding begins
-- **Let the AI agent handle** the implementation details
+- **Будьте явными** о том, что вы создаете и зачем
+- **Не сосредотачивайтесь на технологическом стеке** во время фазы спецификации
+- **Итерируйте и уточняйте** ваши спецификации перед реализацией
+- **Проверяйте** план перед началом кодирования
+- **Позвольте ИИ-агенту обработать** детали реализации
 
-## Next Steps
+## Следующие шаги
 
-- Read the complete methodology for in-depth guidance
-- Check out more examples in the repository
-- Explore the source code on GitHub
+- Прочитайте полную методологию для углубленного руководства
+- Посмотрите больше примеров в репозитории
+- Изучите исходный код на GitHub

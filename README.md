@@ -1,127 +1,155 @@
 <div align="center">
     <img src="./media/logo_small.webp"/>
-    <h1>🌱 Spec Kit</h1>
-    <h3><em>Build high-quality software faster.</em></h3>
+    <h1>🌱 Spec Kit 🇷🇺</h1>
+    <h3><em>Создавайте качественное ПО быстрее.</em></h3>
 </div>
 
 <p align="center">
-    <strong>An effort to allow organizations to focus on product scenarios rather than writing undifferentiated code with the help of Spec-Driven Development.</strong>
+    <strong>Русская версия GitHub Spec Kit - набора инструментов для спецификационно-ориентированной разработки с полностью русифицированным интерфейсом, шаблонами и документацией.</strong>
 </p>
+
+> **🇬🇧 English Version**: [Original GitHub Spec Kit](https://github.com/github/spec-kit)  
+> **🇷🇺 Русская версия**: Этот репозиторий
 
 [![Release](https://github.com/github/spec-kit/actions/workflows/release.yml/badge.svg)](https://github.com/github/spec-kit/actions/workflows/release.yml)
 
 ---
 
-## Table of Contents
+## Содержание
 
-- [🤔 What is Spec-Driven Development?](#-what-is-spec-driven-development)
-- [⚡ Get started](#-get-started)
-- [📽️ Video Overview](#️-video-overview)
-- [🤖 Supported AI Agents](#-supported-ai-agents)
-- [🔧 Specify CLI Reference](#-specify-cli-reference)
-- [📚 Core philosophy](#-core-philosophy)
-- [🌟 Development phases](#-development-phases)
-- [🎯 Experimental goals](#-experimental-goals)
-- [🔧 Prerequisites](#-prerequisites)
-- [📖 Learn more](#-learn-more)
-- [📋 Detailed process](#-detailed-process)
-- [🔍 Troubleshooting](#-troubleshooting)
-- [👥 Maintainers](#-maintainers)
-- [💬 Support](#-support)
-- [🙏 Acknowledgements](#-acknowledgements)
-- [📄 License](#-license)
+- [🤔 Что такое спецификационно-ориентированная разработка?](#-что-такое-спецификационно-ориентированная-разработка)
+- [⚡ Быстрый старт](#-быстрый-старт)
+- [📽️ Видеообзор](#️-видеообзор)
+- [🤖 Поддерживаемые ИИ-агенты](#-поддерживаемые-ии-агенты)
+- [🔧 Справочник по Specify CLI](#-справочник-по-specify-cli)
+- [📚 Основная философия](#-основная-философия)
+- [🌟 Фазы разработки](#-фазы-разработки)
+- [🎯 Экспериментальные цели](#-экспериментальные-цели)
+- [🔧 Предварительные требования](#-предварительные-требования)
+- [📖 Узнать больше](#-узнать-больше)
+- [📋 Подробный процесс](#-подробный-процесс)
+- [🔍 Устранение неполадок](#-устранение-неполадок)
+- [👥 Сопровождающие](#-сопровождающие)
+- [💬 Поддержка](#-поддержка)
+- [🙏 Благодарности](#-благодарности)
+- [📄 Лицензия](#-лицензия)
 
-## 🤔 What is Spec-Driven Development?
+## 🤔 Что такое спецификационно-ориентированная разработка?
 
-Spec-Driven Development **flips the script** on traditional software development. For decades, code has been king — specifications were just scaffolding we built and discarded once the "real work" of coding began. Spec-Driven Development changes this: **specifications become executable**, directly generating working implementations rather than just guiding them.
+Спецификационно-ориентированная разработка **переворачивает сценарий** традиционной разработки ПО. Десятилетиями код был королем — спецификации были лишь строительными лесами, которые мы возводили и выбрасывали, как только начиналась "настоящая работа" по кодированию. Спецификационно-ориентированная разработка меняет это: **спецификации становятся исполняемыми**, напрямую генерируя рабочие реализации, а не просто направляя их.
 
-## ⚡ Get started
+## ⚡ Быстрый старт
 
-### 1. Install Specify
+### 1. Установите Specify
 
-Choose your preferred installation method:
+Выберите предпочтительный способ установки:
 
-#### Option 1: Persistent Installation (Recommended)
+#### Вариант 1: Локальная русская версия (Рекомендуется)
 
-Install once and use everywhere:
+Клонируйте этот репозиторий и используйте локально:
+
+```bash
+git clone <этот-репозиторий>
+cd spec-kit
+uv sync  # Установить зависимости
+```
+
+Затем используйте инструменты:
+
+```bash
+# Проверка системы (с русскими сообщениями)
+uv run specify check
+
+# Создание проекта с русскими шаблонами
+./init-local.sh мой-проект
+
+# Или создание проекта через CLI (загружает английские шаблоны с GitHub)
+uv run specify init мой-проект --ai claude
+```
+
+#### Вариант 2: Постоянная установка с GitHub
+
+Установите оригинальную версию с GitHub:
 
 ```bash
 uv tool install specify-cli --from git+https://github.com/github/spec-kit.git
 ```
 
-Then use the tool directly:
+Затем используйте инструмент напрямую:
 
 ```bash
-specify init <PROJECT_NAME>
+specify init <ИМЯ_ПРОЕКТА>
 specify check
 ```
 
-#### Option 2: One-time Usage
+#### Вариант 3: Одноразовое использование с GitHub
 
-Run directly without installing:
-
-```bash
-uvx --from git+https://github.com/github/spec-kit.git specify init <PROJECT_NAME>
-```
-
-**Benefits of persistent installation:**
-
-- Tool stays installed and available in PATH
-- No need to create shell aliases
-- Better tool management with `uv tool list`, `uv tool upgrade`, `uv tool uninstall`
-- Cleaner shell configuration
-
-### 2. Establish project principles
-
-Use the **`/constitution`** command to create your project's governing principles and development guidelines that will guide all subsequent development.
+Запустите напрямую без установки:
 
 ```bash
-/constitution Create principles focused on code quality, testing standards, user experience consistency, and performance requirements
+uvx --from git+https://github.com/github/spec-kit.git specify init <ИМЯ_ПРОЕКТА>
 ```
 
-### 3. Create the spec
+**Преимущества постоянной установки:**
 
-Use the **`/specify`** command to describe what you want to build. Focus on the **what** and **why**, not the tech stack.
+- Инструмент остается установленным и доступным в PATH
+- Не нужно создавать псевдонимы оболочки
+- Лучшее управление инструментами с `uv tool list`, `uv tool upgrade`, `uv tool uninstall`
+- Более чистая конфигурация оболочки
+
+### 2. Установите принципы проекта
+
+Используйте команду **`/constitution`** для создания руководящих принципов и рекомендаций по разработке вашего проекта, которые будут направлять всю последующую разработку.
 
 ```bash
-/specify Build an application that can help me organize my photos in separate photo albums. Albums are grouped by date and can be re-organized by dragging and dropping on the main page. Albums are never in other nested albums. Within each album, photos are previewed in a tile-like interface.
+/constitution Создайте принципы, сосредоточенные на качестве кода, стандартах тестирования, согласованности пользовательского опыта и требованиях к производительности
 ```
 
-### 4. Create a technical implementation plan
+**Примечание:** Команды `/constitution`, `/specify`, `/plan`, `/tasks`, `/implement` используются внутри вашего ИИ-агента после инициализации проекта.
 
-Use the **`/plan`** command to provide your tech stack and architecture choices.
+### 3. Создайте спецификацию
+
+Используйте команду **`/specify`** для описания того, что вы хотите создать. Сосредоточьтесь на **что** и **зачем**, а не на технологическом стеке.
 
 ```bash
-/plan The application uses Vite with minimal number of libraries. Use vanilla HTML, CSS, and JavaScript as much as possible. Images are not uploaded anywhere and metadata is stored in a local SQLite database.
+/specify Создайте приложение, которое поможет мне организовать мои фотографии в отдельные фотоальбомы. Альбомы группируются по дате и могут быть переорганизованы перетаскиванием на главной странице. Альбомы никогда не находятся в других вложенных альбомах. Внутри каждого альбома фотографии предварительно просматриваются в плиточном интерфейсе.
 ```
 
-### 5. Break down into tasks
+### 4. Создайте технический план реализации
 
-Use **`/tasks`** to create an actionable task list from your implementation plan.
+Используйте команду **`/plan`** для указания вашего технологического стека и архитектурных решений.
+
+```bash
+/plan Приложение использует Vite с минимальным количеством библиотек. Используйте ванильные HTML, CSS и JavaScript как можно больше. Изображения никуда не загружаются, а метаданные хранятся в локальной базе данных SQLite.
+```
+
+### 5. Разбейте на задачи
+
+Используйте **`/tasks`** для создания списка выполнимых задач из вашего плана реализации.
 
 ```bash
 /tasks
 ```
 
-### 6. Execute implementation
+### 6. Выполните реализацию
 
-Use **`/implement`** to execute all tasks and build your feature according to the plan.
+Используйте **`/implement`** для выполнения всех задач и создания вашей функции согласно плану.
 
 ```bash
 /implement
 ```
 
-For detailed step-by-step instructions, see our [comprehensive guide](./spec-driven.md).
+Для подробных пошаговых инструкций см. наше [полное руководство](./spec-driven.md).
 
-## 📽️ Video Overview
+## 📽️ Видеообзор
 
-Want to see Spec Kit in action? Watch our [video overview](https://www.youtube.com/watch?v=a9eR1xsfvHg&pp=0gcJCckJAYcqIYzv)!
+Хотите увидеть Spec Kit в действии? Посмотрите наш [видеообзор](https://www.youtube.com/watch?v=a9eR1xsfvHg&pp=0gcJCckJAYcqIYzv)!
 
-[![Spec Kit video header](/media/spec-kit-video-header.jpg)](https://www.youtube.com/watch?v=a9eR1xsfvHg&pp=0gcJCckJAYcqIYzv)
+[![Заголовок видео Spec Kit](/media/spec-kit-video-header.jpg)](https://www.youtube.com/watch?v=a9eR1xsfvHg&pp=0gcJCckJAYcqIYzv)
 
-## 🤖 Supported AI Agents
+## 🤖 Поддерживаемые ИИ-агенты
 
-| Agent                                                     | Support | Notes                                             |
+| Агент                                                     | Поддержка | Примечания                                             |
 |-----------------------------------------------------------|---------|---------------------------------------------------|
 | [Claude Code](https://www.anthropic.com/claude-code)      | ✅ |                                                   |
 | [GitHub Copilot](https://code.visualstudio.com/)          | ✅ |                                                   |
@@ -133,260 +161,260 @@ Want to see Spec Kit in action? Watch our [video overview](https://www.youtube.c
 | [Kilo Code](https://github.com/Kilo-Org/kilocode)         | ✅ |                                                   |
 | [Auggie CLI](https://docs.augmentcode.com/cli/overview)   | ✅ |                                                   |
 | [Roo Code](https://roocode.com/)                          | ✅ |                                                   |
-| [Codex CLI](https://github.com/openai/codex)              | ⚠️ | Codex [does not support](https://github.com/openai/codex/issues/2890) custom arguments for slash commands.  |
+| [Codex CLI](https://github.com/openai/codex)              | ⚠️ | Codex [не поддерживает](https://github.com/openai/codex/issues/2890) пользовательские аргументы для слэш-команд.  |
 
-## 🔧 Specify CLI Reference
+## 🔧 Справочник по Specify CLI
 
-The `specify` command supports the following options:
+Команда `specify` поддерживает следующие опции:
 
-### Commands
+### Команды
 
-| Command     | Description                                                    |
+| Команда     | Описание                                                    |
 |-------------|----------------------------------------------------------------|
-| `init`      | Initialize a new Specify project from the latest template      |
-| `check`     | Check for installed tools (`git`, `claude`, `gemini`, `code`/`code-insiders`, `cursor-agent`, `windsurf`, `qwen`, `opencode`, `codex`) |
+| `init`      | Инициализировать новый проект Specify из последнего шаблона      |
+| `check`     | Проверить установленные инструменты (`git`, `claude`, `gemini`, `code`/`code-insiders`, `cursor-agent`, `windsurf`, `qwen`, `opencode`, `codex`) |
 
-### `specify init` Arguments & Options
+### Аргументы и опции `specify init`
 
-| Argument/Option        | Type     | Description                                                                  |
+| Аргумент/Опция        | Тип     | Описание                                                                  |
 |------------------------|----------|------------------------------------------------------------------------------|
-| `<project-name>`       | Argument | Name for your new project directory (optional if using `--here`, or use `.` for current directory) |
-| `--ai`                 | Option   | AI assistant to use: `claude`, `gemini`, `copilot`, `cursor`, `qwen`, `opencode`, `codex`, `windsurf`, `kilocode`, `auggie`, or `roo` |
-| `--script`             | Option   | Script variant to use: `sh` (bash/zsh) or `ps` (PowerShell)                 |
-| `--ignore-agent-tools` | Flag     | Skip checks for AI agent tools like Claude Code                             |
-| `--no-git`             | Flag     | Skip git repository initialization                                          |
-| `--here`               | Flag     | Initialize project in the current directory instead of creating a new one   |
-| `--force`              | Flag     | Force merge/overwrite when initializing in current directory (skip confirmation) |
-| `--skip-tls`           | Flag     | Skip SSL/TLS verification (not recommended)                                 |
-| `--debug`              | Flag     | Enable detailed debug output for troubleshooting                            |
-| `--github-token`       | Option   | GitHub token for API requests (or set GH_TOKEN/GITHUB_TOKEN env variable)  |
+| `<имя-проекта>`       | Аргумент | Имя для новой директории проекта (необязательно при использовании `--here`, или используйте `.` для текущей директории) |
+| `--ai`                 | Опция   | ИИ-ассистент для использования: `claude`, `gemini`, `copilot`, `cursor`, `qwen`, `opencode`, `codex`, `windsurf`, `kilocode`, `auggie`, или `roo` |
+| `--script`             | Опция   | Вариант скрипта: `sh` (bash/zsh) или `ps` (PowerShell)                 |
+| `--ignore-agent-tools` | Флаг     | Пропустить проверки инструментов ИИ-агентов, таких как Claude Code                             |
+| `--no-git`             | Флаг     | Пропустить инициализацию git-репозитория                                          |
+| `--here`               | Флаг     | Инициализировать проект в текущей директории вместо создания новой   |
+| `--force`              | Флаг     | Принудительное слияние/перезапись при инициализации в текущей директории (пропустить подтверждение) |
+| `--skip-tls`           | Флаг     | Пропустить проверку SSL/TLS (не рекомендуется)                                 |
+| `--debug`              | Флаг     | Включить подробный отладочный вывод для устранения неполадок                            |
+| `--github-token`       | Опция   | GitHub токен для API-запросов (или установите переменную окружения GH_TOKEN/GITHUB_TOKEN)  |
 
-### Examples
+### Примеры
 
 ```bash
-# Basic project initialization
-specify init my-project
+# Базовая инициализация проекта
+specify init мой-проект
 
-# Initialize with specific AI assistant
-specify init my-project --ai claude
+# Инициализация с конкретным ИИ-ассистентом
+specify init мой-проект --ai claude
 
-# Initialize with Cursor support
-specify init my-project --ai cursor
+# Инициализация с поддержкой Cursor
+specify init мой-проект --ai cursor
 
-# Initialize with Windsurf support
-specify init my-project --ai windsurf
+# Инициализация с поддержкой Windsurf
+specify init мой-проект --ai windsurf
 
-# Initialize with PowerShell scripts (Windows/cross-platform)
-specify init my-project --ai copilot --script ps
+# Инициализация со скриптами PowerShell (Windows/кроссплатформенно)
+specify init мой-проект --ai copilot --script ps
 
-# Initialize in current directory
+# Инициализация в текущей директории
 specify init . --ai copilot
-# or use the --here flag
+# или используйте флаг --here
 specify init --here --ai copilot
 
-# Force merge into current (non-empty) directory without confirmation
+# Принудительное слияние в текущую (непустую) директорию без подтверждения
 specify init . --force --ai copilot
-# or 
+# или 
 specify init --here --force --ai copilot
 
-# Skip git initialization
-specify init my-project --ai gemini --no-git
+# Пропустить инициализацию git
+specify init мой-проект --ai gemini --no-git
 
-# Enable debug output for troubleshooting
-specify init my-project --ai claude --debug
+# Включить отладочный вывод для устранения неполадок
+specify init мой-проект --ai claude --debug
 
-# Use GitHub token for API requests (helpful for corporate environments)
-specify init my-project --ai claude --github-token ghp_your_token_here
+# Использовать GitHub токен для API-запросов (полезно для корпоративных сред)
+specify init мой-проект --ai claude --github-token ghp_ваш_токен_здесь
 
-# Check system requirements
+# Проверить системные требования
 specify check
 ```
 
-### Available Slash Commands
+### Доступные слэш-команды
 
-After running `specify init`, your AI coding agent will have access to these slash commands for structured development:
+После выполнения `specify init` ваш ИИ-агент кодирования будет иметь доступ к этим слэш-командам для структурированной разработки:
 
-| Command         | Description                                                           |
+| Команда         | Описание                                                           |
 |-----------------|-----------------------------------------------------------------------|
-| `/constitution` | Create or update project governing principles and development guidelines |
-| `/specify`      | Define what you want to build (requirements and user stories)        |
-| `/clarify`      | Clarify underspecified areas (must be run before `/plan` unless explicitly skipped; formerly `/quizme`) |
-| `/plan`         | Create technical implementation plans with your chosen tech stack     |
-| `/tasks`        | Generate actionable task lists for implementation                     |
-| `/analyze`      | Cross-artifact consistency & coverage analysis (run after /tasks, before /implement) |
-| `/implement`    | Execute all tasks to build the feature according to the plan         |
+| `/constitution` | Создать или обновить руководящие принципы проекта и рекомендации по разработке |
+| `/specify`      | Определить, что вы хотите создать (требования и пользовательские истории)        |
+| `/clarify`      | Уточнить недоопределенные области (должно быть выполнено перед `/plan`, если явно не пропущено; ранее `/quizme`) |
+| `/plan`         | Создать технические планы реализации с выбранным технологическим стеком     |
+| `/tasks`        | Сгенерировать списки выполнимых задач для реализации                     |
+| `/analyze`      | Анализ согласованности и покрытия между артефактами (выполнить после /tasks, перед /implement) |
+| `/implement`    | Выполнить все задачи для создания функции согласно плану         |
 
-### Environment Variables
+### Переменные окружения
 
-| Variable         | Description                                                                                    |
+| Переменная         | Описание                                                                                    |
 |------------------|------------------------------------------------------------------------------------------------|
-| `SPECIFY_FEATURE` | Override feature detection for non-Git repositories. Set to the feature directory name (e.g., `001-photo-albums`) to work on a specific feature when not using Git branches.<br/>**Must be set in the context of the agent you're working with prior to using `/plan` or follow-up commands. |
+| `SPECIFY_FEATURE` | Переопределить обнаружение функций для репозиториев без Git. Установите в имя директории функции (например, `001-photo-albums`) для работы с конкретной функцией при неиспользовании Git-веток.<br/>**Должно быть установлено в контексте агента, с которым вы работаете, перед использованием `/plan` или последующих команд. |
 
-## 📚 Core philosophy
+## 📚 Основная философия
 
-Spec-Driven Development is a structured process that emphasizes:
+Спецификационно-ориентированная разработка - это структурированный процесс, который подчеркивает:
 
-- **Intent-driven development** where specifications define the "_what_" before the "_how_"
-- **Rich specification creation** using guardrails and organizational principles
-- **Multi-step refinement** rather than one-shot code generation from prompts
-- **Heavy reliance** on advanced AI model capabilities for specification interpretation
+- **Разработку, ориентированную на намерения**, где спецификации определяют "_что_" перед "_как_"
+- **Создание богатых спецификаций** с использованием ограждений и организационных принципов
+- **Многоэтапное уточнение** вместо одноразовой генерации кода из промптов
+- **Сильную зависимость** от возможностей продвинутых ИИ-моделей для интерпретации спецификаций
 
-## 🌟 Development phases
+## 🌟 Фазы разработки
 
-| Phase | Focus | Key Activities |
+| Фаза | Фокус | Ключевые активности |
 |-------|-------|----------------|
-| **0-to-1 Development** ("Greenfield") | Generate from scratch | <ul><li>Start with high-level requirements</li><li>Generate specifications</li><li>Plan implementation steps</li><li>Build production-ready applications</li></ul> |
-| **Creative Exploration** | Parallel implementations | <ul><li>Explore diverse solutions</li><li>Support multiple technology stacks & architectures</li><li>Experiment with UX patterns</li></ul> |
-| **Iterative Enhancement** ("Brownfield") | Brownfield modernization | <ul><li>Add features iteratively</li><li>Modernize legacy systems</li><li>Adapt processes</li></ul> |
+| **Разработка с нуля** ("Greenfield") | Генерация с нуля | <ul><li>Начать с высокоуровневых требований</li><li>Сгенерировать спецификации</li><li>Спланировать шаги реализации</li><li>Создать готовые к продакшену приложения</li></ul> |
+| **Творческое исследование** | Параллельные реализации | <ul><li>Исследовать разнообразные решения</li><li>Поддерживать множественные технологические стеки и архитектуры</li><li>Экспериментировать с UX-паттернами</li></ul> |
+| **Итеративное улучшение** ("Brownfield") | Модернизация Brownfield | <ul><li>Добавлять функции итеративно</li><li>Модернизировать устаревшие системы</li><li>Адаптировать процессы</li></ul> |
 
-## 🎯 Experimental goals
+## 🎯 Экспериментальные цели
 
-Our research and experimentation focus on:
+Наши исследования и эксперименты сосредоточены на:
 
-### Technology independence
+### Технологическая независимость
 
-- Create applications using diverse technology stacks
-- Validate the hypothesis that Spec-Driven Development is a process not tied to specific technologies, programming languages, or frameworks
+- Создание приложений с использованием разнообразных технологических стеков
+- Валидация гипотезы о том, что спецификационно-ориентированная разработка - это процесс, не привязанный к конкретным технологиям, языкам программирования или фреймворкам
 
-### Enterprise constraints
+### Корпоративные ограничения
 
-- Demonstrate mission-critical application development
-- Incorporate organizational constraints (cloud providers, tech stacks, engineering practices)
-- Support enterprise design systems and compliance requirements
+- Демонстрация разработки критически важных приложений
+- Включение организационных ограничений (облачные провайдеры, технологические стеки, инженерные практики)
+- Поддержка корпоративных дизайн-систем и требований соответствия
 
-### User-centric development
+### Пользователе-ориентированная разработка
 
-- Build applications for different user cohorts and preferences
-- Support various development approaches (from vibe-coding to AI-native development)
+- Создание приложений для различных пользовательских когорт и предпочтений
+- Поддержка различных подходов к разработке (от vibe-кодинга до ИИ-нативной разработки)
 
-### Creative & iterative processes
+### Творческие и итеративные процессы
 
-- Validate the concept of parallel implementation exploration
-- Provide robust iterative feature development workflows
-- Extend processes to handle upgrades and modernization tasks
+- Валидация концепции исследования параллельной реализации
+- Предоставление надежных рабочих процессов итеративной разработки функций
+- Расширение процессов для обработки обновлений и задач модернизации
 
-## 🔧 Prerequisites
+## 🔧 Предварительные требования
 
-- **Linux/macOS** (or WSL2 on Windows)
-- AI coding agent: [Claude Code](https://www.anthropic.com/claude-code), [GitHub Copilot](https://code.visualstudio.com/), [Gemini CLI](https://github.com/google-gemini/gemini-cli), [Cursor](https://cursor.sh/), [Qwen CLI](https://github.com/QwenLM/qwen-code), [opencode](https://opencode.ai/), [Codex CLI](https://github.com/openai/codex), or [Windsurf](https://windsurf.com/)
-- [uv](https://docs.astral.sh/uv/) for package management
+- **Linux/macOS** (или WSL2 на Windows)
+- ИИ-агент кодирования: [Claude Code](https://www.anthropic.com/claude-code), [GitHub Copilot](https://code.visualstudio.com/), [Gemini CLI](https://github.com/google-gemini/gemini-cli), [Cursor](https://cursor.sh/), [Qwen CLI](https://github.com/QwenLM/qwen-code), [opencode](https://opencode.ai/), [Codex CLI](https://github.com/openai/codex), или [Windsurf](https://windsurf.com/)
+- [uv](https://docs.astral.sh/uv/) для управления пакетами
 - [Python 3.11+](https://www.python.org/downloads/)
 - [Git](https://git-scm.com/downloads)
 
-If you encounter issues with an agent, please open an issue so we can refine the integration.
+Если у вас возникают проблемы с агентом, пожалуйста, откройте issue, чтобы мы могли улучшить интеграцию.
 
-## 📖 Learn more
+## 📖 Узнать больше
 
-- **[Complete Spec-Driven Development Methodology](./spec-driven.md)** - Deep dive into the full process
-- **[Detailed Walkthrough](#-detailed-process)** - Step-by-step implementation guide
+- **[Полная методология спецификационно-ориентированной разработки](./spec-driven.md)** - Глубокое погружение в полный процесс
+- **[Подробное пошаговое руководство](#-подробный-процесс)** - Пошаговое руководство по реализации
 
 ---
 
-## 📋 Detailed process
+## 📋 Подробный процесс
 
 <details>
-<summary>Click to expand the detailed step-by-step walkthrough</summary>
+<summary>Нажмите, чтобы развернуть подробное пошаговое руководство</summary>
 
-You can use the Specify CLI to bootstrap your project, which will bring in the required artifacts in your environment. Run:
+Вы можете использовать Specify CLI для начальной настройки вашего проекта, что принесет необходимые артефакты в вашу среду. Выполните:
 
 ```bash
-specify init <project_name>
+specify init <имя_проекта>
 ```
 
-Or initialize in the current directory:
+Или инициализируйте в текущей директории:
 
 ```bash
 specify init .
-# or use the --here flag
+# или используйте флаг --here
 specify init --here
-# Skip confirmation when the directory already has files
+# Пропустить подтверждение, когда директория уже содержит файлы
 specify init . --force
-# or
+# или
 specify init --here --force
 ```
 
-![Specify CLI bootstrapping a new project in the terminal](./media/specify_cli.gif)
+![Specify CLI начальная настройка нового проекта в терминале](./media/specify_cli.gif)
 
-You will be prompted to select the AI agent you are using. You can also proactively specify it directly in the terminal:
+Вам будет предложено выбрать ИИ-агента, которого вы используете. Вы также можете заранее указать его прямо в терминале:
 
 ```bash
-specify init <project_name> --ai claude
-specify init <project_name> --ai gemini
-specify init <project_name> --ai copilot
-specify init <project_name> --ai cursor
-specify init <project_name> --ai qwen
-specify init <project_name> --ai opencode
-specify init <project_name> --ai codex
-specify init <project_name> --ai windsurf
-# Or in current directory:
+specify init <имя_проекта> --ai claude
+specify init <имя_проекта> --ai gemini
+specify init <имя_проекта> --ai copilot
+specify init <имя_проекта> --ai cursor
+specify init <имя_проекта> --ai qwen
+specify init <имя_проекта> --ai opencode
+specify init <имя_проекта> --ai codex
+specify init <имя_проекта> --ai windsurf
+# Или в текущей директории:
 specify init . --ai claude
 specify init . --ai codex
-# or use --here flag
+# или используйте флаг --here
 specify init --here --ai claude
 specify init --here --ai codex
-# Force merge into a non-empty current directory
+# Принудительное слияние в непустую текущую директорию
 specify init . --force --ai claude
-# or
+# или
 specify init --here --force --ai claude
 ```
 
-The CLI will check if you have Claude Code, Gemini CLI, Cursor CLI, Qwen CLI, opencode, or Codex CLI installed. If you do not, or you prefer to get the templates without checking for the right tools, use `--ignore-agent-tools` with your command:
+CLI проверит, установлены ли у вас Claude Code, Gemini CLI, Cursor CLI, Qwen CLI, opencode или Codex CLI. Если нет, или вы предпочитаете получить шаблоны без проверки правильных инструментов, используйте `--ignore-agent-tools` с вашей командой:
 
 ```bash
-specify init <project_name> --ai claude --ignore-agent-tools
+specify init <имя_проекта> --ai claude --ignore-agent-tools
 ```
 
-### **STEP 1:** Establish project principles
+### **ШАГ 1:** Установите принципы проекта
 
-Go to the project folder and run your AI agent. In our example, we're using `claude`.
+Перейдите в папку проекта и запустите ваш ИИ-агент. В нашем примере мы используем `claude`.
 
-![Bootstrapping Claude Code environment](./media/bootstrap-claude-code.gif)
+![Начальная настройка среды Claude Code](./media/bootstrap-claude-code.gif)
 
-You will know that things are configured correctly if you see the `/constitution`, `/specify`, `/plan`, `/tasks`, and `/implement` commands available.
+Вы поймете, что все настроено правильно, если увидите доступные команды `/constitution`, `/specify`, `/plan`, `/tasks` и `/implement`.
 
-The first step should be establishing your project's governing principles using the `/constitution` command. This helps ensure consistent decision-making throughout all subsequent development phases:
+Первым шагом должно быть установление руководящих принципов вашего проекта с помощью команды `/constitution`. Это помогает обеспечить последовательное принятие решений на всех последующих этапах разработки:
 
 ```text
-/constitution Create principles focused on code quality, testing standards, user experience consistency, and performance requirements. Include governance for how these principles should guide technical decisions and implementation choices.
+/constitution Создайте принципы, сосредоточенные на качестве кода, стандартах тестирования, согласованности пользовательского опыта и требованиях к производительности. Включите управление тем, как эти принципы должны направлять технические решения и выбор реализации.
 ```
 
-This step creates or updates the `.specify/memory/constitution.md` file with your project's foundational guidelines that the AI agent will reference during specification, planning, and implementation phases.
+Этот шаг создает или обновляет файл `.specify/memory/constitution.md` с основополагающими рекомендациями вашего проекта, на которые ИИ-агент будет ссылаться во время фаз спецификации, планирования и реализации.
 
-### **STEP 2:** Create project specifications
+### **ШАГ 2:** Создайте спецификации проекта
 
-With your project principles established, you can now create the functional specifications. Use the `/specify` command and then provide the concrete requirements for the project you want to develop.
+Установив принципы проекта, теперь вы можете создать функциональные спецификации. Используйте команду `/specify` и затем предоставьте конкретные требования для проекта, который вы хотите разработать.
 
 >[!IMPORTANT]
->Be as explicit as possible about _what_ you are trying to build and _why_. **Do not focus on the tech stack at this point**.
+>Будьте как можно более явными о _том, что_ вы пытаетесь создать и _зачем_. **Не сосредотачивайтесь на технологическом стеке на этом этапе**.
 
-An example prompt:
+Пример промпта:
 
 ```text
-Develop Taskify, a team productivity platform. It should allow users to create projects, add team members,
-assign tasks, comment and move tasks between boards in Kanban style. In this initial phase for this feature,
-let's call it "Create Taskify," let's have multiple users but the users will be declared ahead of time, predefined.
-I want five users in two different categories, one product manager and four engineers. Let's create three
-different sample projects. Let's have the standard Kanban columns for the status of each task, such as "To Do,"
-"In Progress," "In Review," and "Done." There will be no login for this application as this is just the very
-first testing thing to ensure that our basic features are set up. For each task in the UI for a task card,
-you should be able to change the current status of the task between the different columns in the Kanban work board.
-You should be able to leave an unlimited number of comments for a particular card. You should be able to, from that task
-card, assign one of the valid users. When you first launch Taskify, it's going to give you a list of the five users to pick
-from. There will be no password required. When you click on a user, you go into the main view, which displays the list of
-projects. When you click on a project, you open the Kanban board for that project. You're going to see the columns.
-You'll be able to drag and drop cards back and forth between different columns. You will see any cards that are
-assigned to you, the currently logged in user, in a different color from all the other ones, so you can quickly
-see yours. You can edit any comments that you make, but you can't edit comments that other people made. You can
-delete any comments that you made, but you can't delete comments anybody else made.
+Разработайте Taskify, платформу командной продуктивности. Она должна позволять пользователям создавать проекты, добавлять участников команды,
+назначать задачи, комментировать и перемещать задачи между досками в стиле Kanban. На этом начальном этапе для этой функции,
+давайте назовем ее "Создать Taskify", давайте иметь несколько пользователей, но пользователи будут объявлены заранее, предопределены.
+Я хочу пять пользователей в двух разных категориях: один продакт-менеджер и четыре инженера. Давайте создадим три
+разных примера проектов. Давайте иметь стандартные колонки Kanban для статуса каждой задачи, такие как "К выполнению",
+"В процессе", "На проверке" и "Выполнено". Для этого приложения не будет входа в систему, поскольку это просто самая первая
+тестовая вещь, чтобы убедиться, что наши основные функции настроены. Для каждой задачи в UI карточки задачи
+вы должны иметь возможность изменить текущий статус задачи между различными колонками на рабочей доске Kanban.
+Вы должны иметь возможность оставлять неограниченное количество комментариев для конкретной карточки. Вы должны иметь возможность
+из этой карточки задачи назначить одного из действительных пользователей. Когда вы впервые запускаете Taskify, он даст вам
+список из пяти пользователей на выбор. Пароль не потребуется. Когда вы нажимаете на пользователя, вы переходите в основной вид,
+который отображает список проектов. Когда вы нажимаете на проект, вы открываете доску Kanban для этого проекта. Вы увидите колонки.
+Вы сможете перетаскивать карточки туда-сюда между различными колонками. Вы увидите любые карточки, которые назначены вам,
+текущему вошедшему пользователю, в другом цвете от всех остальных, чтобы вы могли быстро увидеть свои. Вы можете редактировать
+любые комментарии, которые вы делаете, но не можете редактировать комментарии, которые сделали другие люди. Вы можете удалять
+любые комментарии, которые вы сделали, но не можете удалять комментарии, которые сделал кто-то еще.
 ```
 
-After this prompt is entered, you should see Claude Code kick off the planning and spec drafting process. Claude Code will also trigger some of the built-in scripts to set up the repository.
+После ввода этого промпта вы должны увидеть, как Claude Code запускает процесс планирования и составления спецификации. Claude Code также запустит некоторые встроенные скрипты для настройки репозитория.
 
-Once this step is completed, you should have a new branch created (e.g., `001-create-taskify`), as well as a new specification in the `specs/001-create-taskify` directory.
+После завершения этого шага у вас должна быть создана новая ветка (например, `001-create-taskify`), а также новая спецификация в директории `specs/001-create-taskify`.
 
-The produced specification should contain a set of user stories and functional requirements, as defined in the template.
+Созданная спецификация должна содержать набор пользовательских историй и функциональных требований, как определено в шаблоне.
 
-At this stage, your project folder contents should resemble the following:
+На этом этапе содержимое папки вашего проекта должно напоминать следующее:
 
 ```text
 └── .specify
@@ -407,45 +435,45 @@ At this stage, your project folder contents should resemble the following:
         └── tasks-template.md
 ```
 
-### **STEP 3:** Functional specification clarification (required before planning)
+### **ШАГ 3:** Уточнение функциональной спецификации (требуется перед планированием)
 
-With the baseline specification created, you can go ahead and clarify any of the requirements that were not captured properly within the first shot attempt.
+С созданной базовой спецификацией вы можете продолжить и уточнить любые требования, которые не были правильно захвачены в первой попытке.
 
-You should run the structured clarification workflow **before** creating a technical plan to reduce rework downstream.
+Вы должны запустить структурированный рабочий процесс уточнения **перед** созданием технического плана, чтобы уменьшить переработку в дальнейшем.
 
-Preferred order:
-1. Use `/clarify` (structured) – sequential, coverage-based questioning that records answers in a Clarifications section.
-2. Optionally follow up with ad-hoc free-form refinement if something still feels vague.
+Предпочтительный порядок:
+1. Используйте `/clarify` (структурированный) – последовательное, основанное на покрытии опрашивание, которое записывает ответы в разделе Уточнения.
+2. При необходимости продолжите с ad-hoc свободным уточнением, если что-то все еще кажется неясным.
 
-If you intentionally want to skip clarification (e.g., spike or exploratory prototype), explicitly state that so the agent doesn't block on missing clarifications.
+Если вы намеренно хотите пропустить уточнение (например, spike или исследовательский прототип), явно укажите это, чтобы агент не блокировался на отсутствующих уточнениях.
 
-Example free-form refinement prompt (after `/clarify` if still needed):
-
-```text
-For each sample project or project that you create there should be a variable number of tasks between 5 and 15
-tasks for each one randomly distributed into different states of completion. Make sure that there's at least
-one task in each stage of completion.
-```
-
-You should also ask Claude Code to validate the **Review & Acceptance Checklist**, checking off the things that are validated/pass the requirements, and leave the ones that are not unchecked. The following prompt can be used:
+Пример промпта свободного уточнения (после `/clarify`, если все еще нужно):
 
 ```text
-Read the review and acceptance checklist, and check off each item in the checklist if the feature spec meets the criteria. Leave it empty if it does not.
+Для каждого примера проекта или проекта, который вы создаете, должно быть переменное количество задач от 5 до 15
+задач для каждого, случайно распределенных по различным состояниям завершения. Убедитесь, что есть хотя бы
+одна задача на каждом этапе завершения.
 ```
 
-It's important to use the interaction with Claude Code as an opportunity to clarify and ask questions around the specification - **do not treat its first attempt as final**.
-
-### **STEP 4:** Generate a plan
-
-You can now be specific about the tech stack and other technical requirements. You can use the `/plan` command that is built into the project template with a prompt like this:
+Вы также должны попросить Claude Code проверить **Контрольный список проверки и принятия**, отмечая вещи, которые проверены/соответствуют требованиям, и оставляя те, которые не соответствуют, неотмеченными. Можно использовать следующий промпт:
 
 ```text
-We are going to generate this using .NET Aspire, using Postgres as the database. The frontend should use
-Blazor server with drag-and-drop task boards, real-time updates. There should be a REST API created with a projects API,
-tasks API, and a notifications API.
+Прочитайте контрольный список проверки и принятия и отметьте каждый пункт в списке, если спецификация функции соответствует критериям. Оставьте пустым, если не соответствует.
 ```
 
-The output of this step will include a number of implementation detail documents, with your directory tree resembling this:
+Важно использовать взаимодействие с Claude Code как возможность уточнить и задать вопросы по спецификации - **не относитесь к его первой попытке как к окончательной**.
+
+### **ШАГ 4:** Сгенерируйте план
+
+Теперь вы можете быть конкретными относительно технологического стека и других технических требований. Вы можете использовать команду `/plan`, встроенную в шаблон проекта, с промптом вроде этого:
+
+```text
+Мы собираемся сгенерировать это с использованием .NET Aspire, используя Postgres в качестве базы данных. Фронтенд должен использовать
+Blazor server с досками задач с перетаскиванием, обновлениями в реальном времени. Должен быть создан REST API с API проектов,
+API задач и API уведомлений.
+```
+
+Результат этого шага будет включать ряд документов с деталями реализации, с деревом директорий, напоминающим это:
 
 ```text
 .
@@ -475,108 +503,108 @@ The output of this step will include a number of implementation detail documents
     └── tasks-template.md
 ```
 
-Check the `research.md` document to ensure that the right tech stack is used, based on your instructions. You can ask Claude Code to refine it if any of the components stand out, or even have it check the locally-installed version of the platform/framework you want to use (e.g., .NET).
+Проверьте документ `research.md`, чтобы убедиться, что используется правильный технологический стек на основе ваших инструкций. Вы можете попросить Claude Code уточнить его, если какие-либо компоненты выделяются, или даже попросить его проверить локально установленную версию платформы/фреймворка, который вы хотите использовать (например, .NET).
 
-Additionally, you might want to ask Claude Code to research details about the chosen tech stack if it's something that is rapidly changing (e.g., .NET Aspire, JS frameworks), with a prompt like this:
+Кроме того, вы можете попросить Claude Code исследовать детали выбранного технологического стека, если это что-то быстро меняющееся (например, .NET Aspire, JS фреймворки), с промптом вроде этого:
 
 ```text
-I want you to go through the implementation plan and implementation details, looking for areas that could
-benefit from additional research as .NET Aspire is a rapidly changing library. For those areas that you identify that
-require further research, I want you to update the research document with additional details about the specific
-versions that we are going to be using in this Taskify application and spawn parallel research tasks to clarify
-any details using research from the web.
+Я хочу, чтобы вы прошли через план реализации и детали реализации, ища области, которые могли бы выиграть
+от дополнительного исследования, поскольку .NET Aspire - это быстро меняющаяся библиотека. Для тех областей, которые вы определите,
+что требуют дальнейшего исследования, я хочу, чтобы вы обновили документ исследования с дополнительными деталями о конкретных
+версиях, которые мы собираемся использовать в этом приложении Taskify, и породили параллельные исследовательские задачи для уточнения
+любых деталей, используя исследования из интернета.
 ```
 
-During this process, you might find that Claude Code gets stuck researching the wrong thing - you can help nudge it in the right direction with a prompt like this:
+В ходе этого процесса вы можете обнаружить, что Claude Code застревает, исследуя не то, что нужно - вы можете помочь направить его в правильном направлении с промптом вроде этого:
 
 ```text
-I think we need to break this down into a series of steps. First, identify a list of tasks
-that you would need to do during implementation that you're not sure of or would benefit
-from further research. Write down a list of those tasks. And then for each one of these tasks,
-I want you to spin up a separate research task so that the net results is we are researching
-all of those very specific tasks in parallel. What I saw you doing was it looks like you were
-researching .NET Aspire in general and I don't think that's gonna do much for us in this case.
-That's way too untargeted research. The research needs to help you solve a specific targeted question.
+Я думаю, нам нужно разбить это на серию шагов. Сначала определите список задач,
+которые вам нужно было бы выполнить во время реализации, в которых вы не уверены или которые выиграли бы
+от дальнейшего исследования. Запишите список этих задач. А затем для каждой из этих задач
+я хочу, чтобы вы запустили отдельную исследовательскую задачу, чтобы конечный результат был таким, что мы исследуем
+все эти очень конкретные задачи параллельно. То, что я видел, как вы делали, выглядело так, будто вы
+исследовали .NET Aspire в общем, и я не думаю, что это принесет нам много пользы в этом случае.
+Это слишком нецеленаправленное исследование. Исследование должно помочь вам решить конкретный целевой вопрос.
 ```
 
 >[!NOTE]
->Claude Code might be over-eager and add components that you did not ask for. Ask it to clarify the rationale and the source of the change.
+>Claude Code может быть чрезмерно усердным и добавлять компоненты, которые вы не просили. Попросите его уточнить обоснование и источник изменения.
 
-### **STEP 5:** Have Claude Code validate the plan
+### **ШАГ 5:** Попросите Claude Code проверить план
 
-With the plan in place, you should have Claude Code run through it to make sure that there are no missing pieces. You can use a prompt like this:
+С планом на месте вы должны попросить Claude Code пройти через него, чтобы убедиться, что нет недостающих частей. Вы можете использовать промпт вроде этого:
 
 ```text
-Now I want you to go and audit the implementation plan and the implementation detail files.
-Read through it with an eye on determining whether or not there is a sequence of tasks that you need
-to be doing that are obvious from reading this. Because I don't know if there's enough here. For example,
-when I look at the core implementation, it would be useful to reference the appropriate places in the implementation
-details where it can find the information as it walks through each step in the core implementation or in the refinement.
+Теперь я хочу, чтобы вы пошли и проверили план реализации и файлы деталей реализации.
+Прочитайте их с целью определить, есть ли последовательность задач, которые вам нужно
+выполнять, которые очевидны из чтения этого. Потому что я не знаю, достаточно ли здесь. Например,
+когда я смотрю на основную реализацию, было бы полезно ссылаться на соответствующие места в деталях реализации,
+где можно найти информацию, когда он проходит через каждый шаг в основной реализации или в уточнении.
 ```
 
-This helps refine the implementation plan and helps you avoid potential blind spots that Claude Code missed in its planning cycle. Once the initial refinement pass is complete, ask Claude Code to go through the checklist once more before you can get to the implementation.
+Это помогает уточнить план реализации и помогает избежать потенциальных слепых зон, которые Claude Code пропустил в своем цикле планирования. После завершения первоначального прохода уточнения попросите Claude Code еще раз пройти через контрольный список, прежде чем вы сможете перейти к реализации.
 
-You can also ask Claude Code (if you have the [GitHub CLI](https://docs.github.com/en/github-cli/github-cli) installed) to go ahead and create a pull request from your current branch to `main` with a detailed description, to make sure that the effort is properly tracked.
+Вы также можете попросить Claude Code (если у вас установлен [GitHub CLI](https://docs.github.com/en/github-cli/github-cli)) создать pull request из вашей текущей ветки в `main` с подробным описанием, чтобы убедиться, что усилия правильно отслеживаются.
 
 >[!NOTE]
->Before you have the agent implement it, it's also worth prompting Claude Code to cross-check the details to see if there are any over-engineered pieces (remember - it can be over-eager). If over-engineered components or decisions exist, you can ask Claude Code to resolve them. Ensure that Claude Code follows the [constitution](base/memory/constitution.md) as the foundational piece that it must adhere to when establishing the plan.
+>Прежде чем агент реализует это, также стоит попросить Claude Code перекрестно проверить детали, чтобы увидеть, есть ли какие-либо чрезмерно инженерные части (помните - он может быть чрезмерно усердным). Если существуют чрезмерно инженерные компоненты или решения, вы можете попросить Claude Code разрешить их. Убедитесь, что Claude Code следует [конституции](base/memory/constitution.md) как основополагающей части, которой он должен придерживаться при установлении плана.
 
-### STEP 6: Implementation
+### ШАГ 6: Реализация
 
-Once ready, use the `/implement` command to execute your implementation plan:
+Когда все готово, используйте команду `/implement` для выполнения вашего плана реализации:
 
 ```text
 /implement
 ```
 
-The `/implement` command will:
-- Validate that all prerequisites are in place (constitution, spec, plan, and tasks)
-- Parse the task breakdown from `tasks.md`
-- Execute tasks in the correct order, respecting dependencies and parallel execution markers
-- Follow the TDD approach defined in your task plan
-- Provide progress updates and handle errors appropriately
+Команда `/implement` будет:
+- Проверять, что все предварительные условия выполнены (конституция, спецификация, план и задачи)
+- Парсить разбивку задач из `tasks.md`
+- Выполнять задачи в правильном порядке, соблюдая зависимости и маркеры параллельного выполнения
+- Следовать подходу TDD, определенному в вашем плане задач
+- Предоставлять обновления прогресса и правильно обрабатывать ошибки
 
 >[!IMPORTANT]
->The AI agent will execute local CLI commands (such as `dotnet`, `npm`, etc.) - make sure you have the required tools installed on your machine.
+>ИИ-агент будет выполнять локальные CLI-команды (такие как `dotnet`, `npm` и т.д.) - убедитесь, что у вас установлены необходимые инструменты на вашей машине.
 
-Once the implementation is complete, test the application and resolve any runtime errors that may not be visible in CLI logs (e.g., browser console errors). You can copy and paste such errors back to your AI agent for resolution.
+После завершения реализации протестируйте приложение и устраните любые ошибки времени выполнения, которые могут быть не видны в логах CLI (например, ошибки консоли браузера). Вы можете скопировать и вставить такие ошибки обратно в ваш ИИ-агент для решения.
 
 </details>
 
 ---
 
-## 🔍 Troubleshooting
+## 🔍 Устранение неполадок
 
-### Git Credential Manager on Linux
+### Git Credential Manager на Linux
 
-If you're having issues with Git authentication on Linux, you can install Git Credential Manager:
+Если у вас проблемы с аутентификацией Git на Linux, вы можете установить Git Credential Manager:
 
 ```bash
 #!/usr/bin/env bash
 set -e
-echo "Downloading Git Credential Manager v2.6.1..."
+echo "Загрузка Git Credential Manager v2.6.1..."
 wget https://github.com/git-ecosystem/git-credential-manager/releases/download/v2.6.1/gcm-linux_amd64.2.6.1.deb
-echo "Installing Git Credential Manager..."
+echo "Установка Git Credential Manager..."
 sudo dpkg -i gcm-linux_amd64.2.6.1.deb
-echo "Configuring Git to use GCM..."
+echo "Настройка Git для использования GCM..."
 git config --global credential.helper manager
-echo "Cleaning up..."
+echo "Очистка..."
 rm gcm-linux_amd64.2.6.1.deb
 ```
 
-## 👥 Maintainers
+## 👥 Сопровождающие
 
 - Den Delimarsky ([@localden](https://github.com/localden))
 - John Lam ([@jflam](https://github.com/jflam))
 
-## 💬 Support
+## 💬 Поддержка
 
-For support, please open a [GitHub issue](https://github.com/github/spec-kit/issues/new). We welcome bug reports, feature requests, and questions about using Spec-Driven Development.
+Для поддержки, пожалуйста, откройте [GitHub issue](https://github.com/github/spec-kit/issues/new). Мы приветствуем отчеты об ошибках, запросы функций и вопросы об использовании спецификационно-ориентированной разработки.
 
-## 🙏 Acknowledgements
+## 🙏 Благодарности
 
-This project is heavily influenced by and based on the work and research of [John Lam](https://github.com/jflam).
+Этот проект основан на работе и исследованиях [John Lam](https://github.com/jflam).
 
-## 📄 License
+## 📄 Лицензия
 
-This project is licensed under the terms of the MIT open source license. Please refer to the [LICENSE](./LICENSE) file for the full terms.
+Этот проект лицензирован в соответствии с условиями лицензии MIT с открытым исходным кодом. Пожалуйста, обратитесь к файлу [LICENSE](./LICENSE) для полных условий.
